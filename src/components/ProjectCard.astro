@@ -1,0 +1,146 @@
+---
+interface Props {
+  index: string;
+  title: string;
+  client: string;
+  year: string;
+  tags: string[];
+  href: string;
+  size?: 'sm' | 'md' | 'lg';
+}
+
+const { index, title, client, year, tags, href, size = 'md' } = Astro.props;
+---
+
+<a href={href} class:list={['project-card', `size-${size}`]}>
+  <div class="card-meta">
+    <span class="index">{index}</span>
+    <span class="year">{year}</span>
+  </div>
+
+  <div class="card-image">
+    <div class="placeholder">
+      <span>{title}</span>
+    </div>
+  </div>
+
+  <div class="card-body">
+    <p class="client eyebrow">{client}</p>
+    <h3 class="title">{title}</h3>
+    <ul class="tags">
+      {tags.map((tag) => <li>{tag}</li>)}
+    </ul>
+  </div>
+</a>
+
+<style>
+  .project-card {
+    display: block;
+    color: inherit;
+    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .project-card:hover {
+    color: inherit;
+    transform: translateY(-4px);
+  }
+
+  .card-meta {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-faint);
+    margin-bottom: var(--space-1);
+    padding-bottom: var(--space-1);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .card-image {
+    aspect-ratio: 4 / 5;
+    background: var(--paper-warm);
+    margin-bottom: var(--space-2);
+    overflow: hidden;
+    position: relative;
+  }
+
+  .size-lg .card-image {
+    aspect-ratio: 4 / 3;
+  }
+
+  .size-sm .card-image {
+    aspect-ratio: 1 / 1;
+  }
+
+  .placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(
+      135deg,
+      var(--paper-warm) 0%,
+      #d4cec0 100%
+    );
+    color: var(--ink-soft);
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.2rem;
+    transition: transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .project-card:hover .placeholder {
+    transform: scale(1.04);
+  }
+
+  .placeholder::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(
+      45deg,
+      transparent 0,
+      transparent 10px,
+      rgba(26, 26, 26, 0.03) 10px,
+      rgba(26, 26, 26, 0.03) 11px
+    );
+  }
+
+  .card-body {
+    padding-top: 0.2rem;
+  }
+
+  .client {
+    margin-bottom: 0.3rem;
+  }
+
+  .title {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: var(--space-1);
+    font-variation-settings: 'opsz' 60;
+  }
+
+  .project-card:hover .title {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .tags {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-faint);
+  }
+</style>

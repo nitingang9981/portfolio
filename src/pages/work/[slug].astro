@@ -1,0 +1,242 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { getCollection } from 'astro:content';
+import DiagramPipeline from '../../components/diagrams/DiagramPipeline.astro';
+import DiagramLeadGen from '../../components/diagrams/DiagramLeadGen.astro';
+import DiagramAI from '../../components/diagrams/DiagramAI.astro';
+import DiagramLLM from '../../components/diagrams/DiagramLLM.astro';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const { Content } = await project.render();
+---
+
+<BaseLayout title={`${project.data.title} — Nitin Gangasagar`} description={project.data.summary}>
+  <Header />
+
+  <article class="project">
+    <header class="project-header">
+      <div class="container">
+        <a href="/work" class="back-link">
+          <span class="arrow">←</span>
+          <span>All projects</span>
+        </a>
+
+        <div class="meta-grid">
+          <div>
+            <p class="eyebrow">Client</p>
+            <p class="meta-value">{project.data.client}</p>
+          </div>
+          <div>
+            <p class="eyebrow">Year</p>
+            <p class="meta-value">{project.data.year}</p>
+          </div>
+          <div>
+            <p class="eyebrow">Role</p>
+            <p class="meta-value">{project.data.role}</p>
+          </div>
+        </div>
+
+        <h1 class="display project-title">{project.data.title}</h1>
+
+        <p class="summary">{project.data.summary}</p>
+      </div>
+    </header>
+
+    <!-- Metrics -->
+    {project.data.metrics && (
+      <div class="metrics-band">
+        <div class="container metrics-grid">
+          {project.data.metrics.map((m) => (
+            <div class="metric">
+              <p class="metric-value">{m.value}</p>
+              <p class="metric-label">{m.label}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    )}
+
+    <!-- Diagram -->
+    <div class="container diagram-wrap">
+      {project.slug === 'pipeline-commissioning-platform' && <DiagramPipeline />}
+      {project.slug === 'lead-gen-data-platform' && <DiagramLeadGen />}
+      {project.slug === 'ai-sdlc-transformation' && <DiagramAI />}
+      {project.slug === 'llm-product-assistant' && <DiagramLLM />}
+    </div>
+
+    <!-- Body -->
+    <div class="container project-body">
+      <div class="prose">
+        <Content />
+      </div>
+    </div>
+  </article>
+
+  <Footer />
+</BaseLayout>
+
+<style>
+  .project-header {
+    padding: var(--space-5) 0 var(--space-4);
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--ink-soft);
+    margin-bottom: var(--space-4);
+  }
+
+  .back-link:hover .arrow {
+    transform: translateX(-4px);
+  }
+
+  .back-link .arrow {
+    transition: transform 0.3s ease;
+  }
+
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-3);
+    padding: var(--space-3) 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: var(--space-4);
+  }
+
+  .meta-value {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    margin-top: 0.4rem;
+  }
+
+  .project-title {
+    margin-bottom: var(--space-3);
+    max-width: 12ch;
+  }
+
+  .summary {
+    font-family: var(--font-display);
+    font-size: clamp(1.3rem, 2.2vw, 1.75rem);
+    line-height: 1.4;
+    color: var(--ink-soft);
+    font-style: italic;
+    max-width: 30ch;
+    font-weight: 300;
+  }
+
+  .metrics-band {
+    background: var(--paper-warm);
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    padding: var(--space-4) 0;
+    margin: var(--space-4) 0;
+  }
+
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-3);
+  }
+
+  .metric {
+    padding-left: var(--space-3);
+    border-left: 2px solid var(--accent);
+  }
+
+  .metric-value {
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    margin-bottom: 0.4rem;
+    font-variation-settings: 'opsz' 144;
+  }
+
+  .metric-label {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-faint);
+    line-height: 1.4;
+  }
+
+  .diagram-wrap {
+    padding: var(--space-4) 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: var(--space-4);
+  }
+
+  .diagram-wrap :global(svg.diagram) {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .project-body {
+    padding: var(--space-4) 0;
+  }
+
+  .prose {
+    max-width: 65ch;
+    margin: 0 auto;
+    font-size: 1.15rem;
+    line-height: 1.65;
+  }
+
+  .prose :global(h2) {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    letter-spacing: -0.02em;
+    margin: var(--space-4) 0 var(--space-2);
+    line-height: 1.1;
+  }
+
+  .prose :global(h2)::before {
+    content: '§ ';
+    color: var(--accent);
+  }
+
+  .prose :global(p) {
+    margin-bottom: var(--space-2);
+  }
+
+  @media (max-width: 768px) {
+    .meta-grid {
+      grid-template-columns: 1fr;
+      gap: var(--space-2);
+    }
+
+    .metrics-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-3) var(--space-2);
+    }
+  }
+
+  @media (max-width: 480px) {
+    .metrics-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

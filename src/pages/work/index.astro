@@ -1,0 +1,147 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { getCollection } from 'astro:content';
+
+const projects = await getCollection('projects');
+const sorted = projects.sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout title="Work — Nitin Gangasagar">
+  <Header />
+
+  <section class="work-header">
+    <div class="container">
+      <p class="eyebrow">Index · {sorted.length} projects</p>
+      <h1 class="display">
+        Case <em>studies.</em>
+      </h1>
+    </div>
+  </section>
+
+  <section class="work-table">
+    <div class="container">
+      <div class="table-header">
+        <span class="col-index">No.</span>
+        <span class="col-title">Project</span>
+        <span class="col-client">Client</span>
+        <span class="col-year">Year</span>
+      </div>
+
+      {
+        sorted.map((project, i) => (
+          <a href={`/work/${project.slug}`} class="row">
+            <span class="col-index">{String(i + 1).padStart(2, '0')}</span>
+            <span class="col-title">
+              <span class="title-text">{project.data.title}</span>
+              <span class="tags">{project.data.tags.join(' · ')}</span>
+            </span>
+            <span class="col-client">{project.data.client}</span>
+            <span class="col-year">{project.data.year}</span>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <Footer />
+</BaseLayout>
+
+<style>
+  .work-header {
+    padding: var(--space-6) 0 var(--space-4);
+  }
+
+  .work-header .eyebrow {
+    margin-bottom: var(--space-3);
+  }
+
+  .work-table {
+    padding: var(--space-3) 0 var(--space-5);
+  }
+
+  .table-header {
+    display: grid;
+    grid-template-columns: 60px 1fr 1fr 80px;
+    gap: var(--space-2);
+    padding: var(--space-1) 0;
+    border-bottom: 1px solid var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--ink-faint);
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: 60px 1fr 1fr 80px;
+    gap: var(--space-2);
+    padding: var(--space-3) 0;
+    border-bottom: 1px solid var(--rule);
+    align-items: baseline;
+    transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .row:hover {
+    padding-left: var(--space-2);
+    background: var(--paper-warm);
+    color: var(--ink);
+  }
+
+  .col-index {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--ink-faint);
+  }
+
+  .col-title {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .title-text {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+
+  .row:hover .title-text {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .tags {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-faint);
+  }
+
+  .col-client {
+    font-style: italic;
+    color: var(--ink-soft);
+  }
+
+  .col-year {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    text-align: right;
+  }
+
+  @media (max-width: 768px) {
+    .table-header,
+    .row {
+      grid-template-columns: 40px 1fr 60px;
+    }
+    .col-client {
+      display: none;
+    }
+  }
+</style>

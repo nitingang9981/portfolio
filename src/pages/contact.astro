@@ -1,0 +1,130 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<BaseLayout title="Contact — Nitin Gangasagar">
+  <Header />
+
+  <section class="contact">
+    <div class="container">
+      <p class="eyebrow">Get in touch</p>
+
+      <h1 class="display">
+        Let's build<br />something <em>impactful.</em>
+      </h1>
+
+      <div class="contact-grid">
+        <div class="col">
+          <p class="eyebrow">Email</p>
+          <a href="mailto:nitin.gangasagar@gmail.com" class="big-link">
+            nitin.gangasagar@gmail.com
+          </a>
+          <p class="note">
+            Open to new opportunities and conversations about data
+            platforms, AI strategy, and technical product leadership.
+          </p>
+        </div>
+
+        <div class="col">
+          <p class="eyebrow">Location</p>
+          <p class="big-link" style="cursor: default;">
+            Los Angeles, CA
+          </p>
+          <p class="note">
+            Open to relocation. Available for remote, hybrid,
+            or on-site roles.
+          </p>
+        </div>
+      </div>
+
+      <div class="elsewhere">
+        <p class="eyebrow">Elsewhere</p>
+        <div class="social-row">
+          <a href="https://www.linkedin.com/in/nitin-gangasagar/" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a href="https://github.com/nitingang9981" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Footer />
+</BaseLayout>
+
+<style>
+  .contact {
+    padding: var(--space-6) 0 var(--space-5);
+    min-height: 80vh;
+  }
+
+  .contact .eyebrow {
+    margin-bottom: var(--space-3);
+  }
+
+  .display {
+    margin-bottom: var(--space-5);
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-4);
+    padding: var(--space-4) 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: var(--space-4);
+  }
+
+  .col .eyebrow {
+    margin-bottom: var(--space-2);
+  }
+
+  .big-link {
+    display: block;
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: var(--space-2);
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: var(--space-1);
+    transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .big-link:hover {
+    font-style: italic;
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  .note {
+    color: var(--ink-soft);
+    font-style: italic;
+    max-width: 30ch;
+  }
+
+  .elsewhere {
+    padding-top: var(--space-3);
+  }
+
+  .elsewhere .eyebrow {
+    margin-bottom: var(--space-2);
+  }
+
+  .social-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+  }
+
+  @media (max-width: 768px) {
+    .contact-grid {
+      grid-template-columns: 1fr;
+      gap: var(--space-3);
+    }
+  }
+</style>
