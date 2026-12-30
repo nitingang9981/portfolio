@@ -1,0 +1,342 @@
+---
+import data from '../data/answers.json';
+
+type Source = { title: string; href: string; quote: string };
+const sources = data.sources as Record<string, Source>;
+const question = (id: string) => data.answers.find((a) => a.id === id)!.question;
+
+// Number each answer's sources in the order they first appear.
+const answers = data.answers.map((a) => {
+  const order = [...new Set(a.paragraphs.flatMap((p) => p.sources))];
+  return {
+    ...a,
+    order,
+    paragraphs: a.paragraphs.map((p) => ({
+      text: p.text,
+      cites: p.sources.map((s) => ({ n: order.indexOf(s) + 1, title: sources[s].title })),
+    })),
+  };
+});
+const matching = JSON.stringify(data.answers.map(({ id, question, keywords }) => ({ id, question, keywords })));
+---
+
+<section class="ask" id="ask" aria-label="Ask about Nitin's work" data-matching={matching}>
+  <div class="panel">
+    <div class="log" role="log" hidden></div>
+    <form class="composer" novalidate>
+      <label class="sr-only" for="ask-input">Your question</label>
+      <input id="ask-input" type="text" name="q" maxlength="300" placeholder="Ask about Nitin’s work" autocomplete="off" />
+      <button type="submit">Ask</button>
+    </form>
+  </div>
+
+  <div class="chips starters">
+    {data.starters.map((id) => <button type="button" class="chip" data-ask={id}>{question(id)}</button>)}
+  </div>
+
+  <div class="foot">
+    <p>An agent, not Nitin himself. For now it gives saved answers, each with its source.</p>
+    <button type="button" class="reset" hidden>Start over</button>
+  </div>
+  <noscript><p class="foot">The chat needs JavaScript. You can still read the case studies below.</p></noscript>
+
+  <template data-template="turn">
+    <article class="turn" tabindex="-1">
+      <p class="q"></p>
+      <p class="closest" hidden>Closest question I can answer: <span></span></p>
+    </article>
+  </template>
+
+  <template data-template="fallback">
+    <div class="a">
+      <p>I don’t have a saved answer for that, so I won’t guess. You can <a class="mail" href="mailto:nitin.gangasagar@gmail.com">email Nitin your question</a>.</p>
+      <div class="chips next">
+        <button type="button" class="chip small" data-ask="shipped">{question('shipped')}</button>
+        <button type="button" class="chip small" data-ask="case">{question('case')}</button>
+      </div>
+    </div>
+  </template>
+
+  {answers.map((a) => (
+    <template data-answer={a.id} data-question={a.question}>
+      <div class="a">
+        {a.paragraphs.map((p) => (
+          <p>
+            {p.text}
+            {p.cites.length > 0 && (
+              <span class="cites">
+                {p.cites.map((c) => (
+                  <button type="button" class="cite" data-source={c.n} aria-expanded="false" aria-label={`Source ${c.n}: ${c.title}`}>{c.n}</button>
+                ))}
+              </span>
+            )}
+          </p>
+        ))}
+        {a.order.map((s, i) => (
+          <div class="source" data-panel={i + 1} hidden>
+            <p class="source-title">Source {i + 1}: <a href={sources[s].href}>{sources[s].title}</a></p>
+            <p class="source-quote">“{sources[s].quote}”</p>
+          </div>
+        ))}
+        <div class="chips next">
+          {a.next.map((n) => <button type="button" class="chip small" data-ask={n}>{question(n)}</button>)}
+        </div>
+      </div>
+    </template>
+  ))}
+</section>
+
+<script>
+  type Entry = { id: string; question: string; keywords: string[] };
+
+  const root = document.querySelector<HTMLElement>('#ask')!;
+  const log = root.querySelector<HTMLElement>('.log')!;
+  const form = root.querySelector<HTMLFormElement>('.composer')!;
+  const input = root.querySelector<HTMLInputElement>('#ask-input')!;
+  const starters = root.querySelector<HTMLElement>('.starters')!;
+  const reset = root.querySelector<HTMLButtonElement>('.reset')!;
+  const entries: Entry[] = JSON.parse(root.dataset.matching!);
+
+  // Questions about these always go to Nitin, even if other words match.
+  const privateTopics = /\b(salary|salaries|compensation|pay|paid|visa|sponsor\w*|age|married|family|kids|health|religion|politics|political)\b/;
+
+  const copy = (selector: string) =>
+    (root.querySelector<HTMLTemplateElement>(selector)!.content.cloneNode(true) as DocumentFragment)
+      .firstElementChild as HTMLElement;
+
+  function findAnswer(text: string): Entry | undefined {
+    const clean = text.toLowerCase().replace(/[’']s\b/g, '').trim();
+    if (privateTopics.test(clean)) return;
+    const same = entries.find((e) => e.question.toLowerCase().replace(/[?]/g, '') === clean.replace(/[?]/g, ''));
+    if (same) return same;
+    const words = new Set(clean.split(/[^a-z0-9-]+/));
+    const scored = entries
+      .map((e) => ({ e, score: e.keywords.filter((k) => words.has(k)).length }))
+      .filter((s) => s.score > 0)
+      .sort((a, b) => b.score - a.score);
+    return scored[0]?.e;
+  }
+
+  function show(text: string, id?: string, closest?: string) {
+    log.querySelectorAll('.next').forEach((el) => el.remove());
+    const turn = copy('[data-template="turn"]');
+    turn.querySelector('.q')!.textContent = text;
+    if (closest) {
+      const line = turn.querySelector<HTMLElement>('.closest')!;
+      line.querySelector('span')!.textContent = closest;
+      line.hidden = false;
+    }
+    const answer = copy(id ? `[data-answer="${id}"]` : '[data-template="fallback"]');
+    if (!id) {
+      const mail = answer.querySelector<HTMLAnchorElement>('.mail')!;
+      mail.href += `?subject=${encodeURIComponent('Question from your portfolio')}&body=${encodeURIComponent(text)}`;
+    }
+    turn.append(answer);
+    log.hidden = false;
+    reset.hidden = false;
+    starters.hidden = true;
+    log.append(turn);
+    turn.focus({ preventScroll: true });
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    turn.scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' });
+  }
+
+  root.addEventListener('click', (event) => {
+    const target = event.target as HTMLElement;
+    const ask = target.closest<HTMLElement>('[data-ask]');
+    if (ask) return show(ask.textContent!.trim(), ask.dataset.ask);
+
+    const cite = target.closest<HTMLElement>('.cite');
+    if (cite) {
+      const answer = cite.closest('.a')!;
+      const open = cite.getAttribute('aria-expanded') !== 'true';
+      answer.querySelectorAll('.cite').forEach((c) => c.setAttribute('aria-expanded', String(open && (c as HTMLElement).dataset.source === cite.dataset.source)));
+      answer.querySelectorAll<HTMLElement>('.source').forEach((p) => (p.hidden = !(open && p.dataset.panel === cite.dataset.source)));
+    }
+  });
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const text = input.value.trim();
+    if (!text) return input.focus();
+    input.value = '';
+    const match = findAnswer(text);
+    const exact = match && match.question.toLowerCase().replace(/\W/g, '') === text.toLowerCase().replace(/\W/g, '');
+    show(text, match?.id, exact ? undefined : match?.question);
+  });
+
+  reset.addEventListener('click', () => {
+    log.replaceChildren();
+    log.hidden = true;
+    reset.hidden = true;
+    starters.hidden = false;
+    input.focus();
+  });
+</script>
+
+<style>
+  .ask { scroll-margin-top: 6rem; }
+
+  [hidden] { display: none !important; }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .panel {
+    border: 1px solid var(--ink);
+    background: #fbf9f4;
+  }
+
+  .panel:has(#ask-input:focus) { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .composer {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.875rem 0.875rem 0.875rem clamp(1rem, 3vw, 2rem);
+  }
+
+  .composer input {
+    flex: 1;
+    min-width: 0;
+    height: 3.5rem;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--ink);
+    font: 400 clamp(1.1rem, 2vw, 1.375rem) var(--font-display);
+  }
+
+  .composer input::placeholder { color: #6b665c; opacity: 1; }
+
+  .composer button {
+    flex: none;
+    height: 3.5rem;
+    padding: 0 1.6rem;
+    border: 0;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #fff;
+    font: 400 1.125rem var(--font-display);
+    cursor: pointer;
+  }
+
+  .composer button:hover { background: var(--ink); }
+
+  .log {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding: clamp(1.25rem, 3vw, 2.25rem);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .turn {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    outline: 0;
+    scroll-margin-top: 7rem;
+  }
+
+  .q {
+    align-self: flex-end;
+    max-width: 80%;
+    padding: 0.75rem 1.1rem;
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 1.125rem;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+
+  .closest { color: #5f5b53; font-size: 1rem; }
+
+  .a {
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+    max-width: 47.5rem;
+    font-size: 1.1875rem;
+    line-height: 1.55;
+  }
+
+  .mail { text-decoration: underline; text-underline-offset: 4px; }
+
+  .cites { white-space: nowrap; }
+
+  .cite {
+    min-width: 1.75rem;
+    padding: 0.35rem 0.45rem;
+    margin-left: 0.15rem;
+    border: 1px solid #a8380a;
+    border-radius: 999px;
+    background: transparent;
+    color: #a8380a;
+    font: 400 0.8125rem/1 var(--font-mono);
+    vertical-align: 2px;
+    cursor: pointer;
+  }
+
+  .cite[aria-expanded='true'],
+  .cite:hover { background: #a8380a; color: #fff; }
+
+  .source { padding: 1.1rem 1.25rem; background: var(--paper-warm); }
+
+  .source-title { font: 400 0.8125rem/1.5 var(--font-mono); margin-bottom: 0.5rem; }
+
+  .source-title a { text-decoration: underline; text-underline-offset: 3px; }
+
+  .source-quote { font-size: 1.0625rem; line-height: 1.5; color: #3d3a35; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+  .starters { margin-top: 1.5rem; }
+
+  .next { padding-top: 0.35rem; }
+
+  .chip {
+    min-height: 3rem;
+    padding: 0.6rem 1.35rem;
+    border: 1px solid var(--ink);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ink);
+    font: 400 1.125rem var(--font-display);
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .chip.small { min-height: 2.75rem; padding: 0.5rem 1.1rem; border-color: #8c8577; font-size: 1rem; }
+
+  .chip:hover { background: var(--ink); color: var(--paper); }
+
+  .foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    column-gap: 1.5rem;
+    margin-top: 1.25rem;
+    color: #5f5b53;
+    font-size: 0.9375rem;
+  }
+
+  .reset {
+    min-height: 2.75rem;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    font: 400 0.9375rem var(--font-display);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    cursor: pointer;
+  }
+
+  button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>

@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import AskNitin from '../components/AskNitin.astro';
 import { getCollection } from 'astro:content';
 
 const allProjects = await getCollection('projects');
@@ -22,23 +23,15 @@ const featured = allProjects
       </p>
 
       <h1 class="display reveal" style="animation-delay: 0.25s">
-        Building<br />
-        products that<br />
-        <em>move the needle.</em>
+        Ask my agent about <em>my&nbsp;work.</em>
       </h1>
 
-      <div class="hero-foot reveal" style="animation-delay: 0.5s">
-        <p class="intro">
-          10+ years shipping data platforms, enterprise APIs, and AI-native
-          products on AWS and Snowflake. Currently at&nbsp;Pennymac,
-          based in&nbsp;Los Angeles.
-        </p>
-        <div class="hero-actions">
-          <a href="/work" class="btn-primary">
-            <span>See case studies</span>
-            <span class="arrow">→</span>
-          </a>
-        </div>
+      <p class="intro reveal" style="animation-delay: 0.4s">
+        Grounded in my real projects. Every answer shows its source.
+      </p>
+
+      <div class="reveal" style="animation-delay: 0.5s">
+        <AskNitin />
       </div>
     </div>
 
@@ -54,23 +47,12 @@ const featured = allProjects
     </div>
   </section>
 
-  <!-- MARQUEE -->
-  <section class="marquee-section">
-    <div class="marquee">
-      <div class="marquee-track">
-        <span>Data Platforms</span><span>◆</span>
-        <span>Enterprise APIs</span><span>◆</span>
-        <span>AI Strategy</span><span>◆</span>
-        <span>Snowflake</span><span>◆</span>
-        <span>AWS</span><span>◆</span>
-        <span>Product Roadmaps</span><span>◆</span>
-        <span>Data Platforms</span><span>◆</span>
-        <span>Enterprise APIs</span><span>◆</span>
-        <span>AI Strategy</span><span>◆</span>
-        <span>Snowflake</span><span>◆</span>
-        <span>AWS</span><span>◆</span>
-        <span>Product Roadmaps</span><span>◆</span>
-      </div>
+  <!-- RESULTS -->
+  <section class="results" aria-label="Results">
+    <div class="container results-grid">
+      <p><strong>Top 5</strong> AI Adopter at Pennymac, recognized by the CIO</p>
+      <p><strong>$2M+</strong> incremental revenue from lead generation data products</p>
+      <p><strong>40+ hours</strong> a week freed by the Product Assistant prototype</p>
     </div>
   </section>
 
@@ -136,62 +118,26 @@ const featured = allProjects
   /* HERO */
   .hero {
     position: relative;
-    padding: var(--space-6) 0 var(--space-5);
-    min-height: 85vh;
-    display: flex;
-    align-items: center;
+    overflow-x: clip; /* keeps the ornament from widening the page */
+    padding: clamp(2.5rem, 6vw, 5rem) 0 clamp(3rem, 6vw, 5rem);
   }
 
   .hero .eyebrow {
-    margin-bottom: var(--space-4);
+    margin-bottom: var(--space-3);
   }
 
   .hero h1 {
-    margin-bottom: var(--space-5);
-  }
-
-  .hero-foot {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--space-4);
-    align-items: end;
-    max-width: 90%;
+    max-width: 12ch;
+    font-size: clamp(2.9rem, 8vw, 6.5rem);
+    line-height: 1;
+    margin-bottom: var(--space-3);
   }
 
   .intro {
-    font-size: clamp(1.05rem, 1.4vw, 1.25rem);
-    line-height: 1.55;
+    font-size: 1.25rem;
+    line-height: 1.5;
     color: var(--ink-soft);
-    max-width: 38ch;
-  }
-
-  .btn-primary {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.8rem;
-    padding: var(--space-2) var(--space-3);
-    background: var(--ink);
-    color: var(--paper);
-    font-family: var(--font-mono);
-    font-size: 0.8rem;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    border-radius: 999px;
-    transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
-
-  .btn-primary:hover {
-    background: var(--accent);
-    color: var(--paper);
-    transform: translateX(4px);
-  }
-
-  .btn-primary .arrow {
-    transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
-
-  .btn-primary:hover .arrow {
-    transform: translateX(4px);
+    margin-bottom: 1.75rem;
   }
 
   .ornament {
@@ -211,42 +157,25 @@ const featured = allProjects
     to { transform: rotate(360deg); }
   }
 
-  /* MARQUEE */
-  .marquee-section {
-    border-top: 1px solid var(--rule);
-    border-bottom: 1px solid var(--rule);
-    padding: var(--space-2) 0;
-    overflow: hidden;
-    background: var(--paper-warm);
+  /* RESULTS */
+  .results {
+    background: var(--ink);
+    color: #d9d3c5;
+    padding: 2.25rem 0;
   }
 
-  .marquee {
-    overflow: hidden;
-    white-space: nowrap;
+  .results-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.75rem var(--space-4);
   }
 
-  .marquee-track {
-    display: inline-flex;
-    gap: var(--space-3);
-    animation: scroll 40s linear infinite;
-    font-family: var(--font-display);
-    font-style: italic;
-    font-size: clamp(1.5rem, 3vw, 2.5rem);
-    font-weight: 300;
-    color: var(--ink);
-  }
-
-  .marquee-track span:nth-child(even) {
-    color: var(--accent);
-    font-style: normal;
-    font-size: 0.7em;
-    display: inline-flex;
-    align-items: center;
-  }
-
-  @keyframes scroll {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
+  .results strong {
+    display: block;
+    font-weight: 400;
+    font-size: 2.375rem;
+    line-height: 1.2;
+    color: var(--paper);
   }
 
   /* FEATURED */
@@ -336,9 +265,8 @@ const featured = allProjects
 
   /* RESPONSIVE */
   @media (max-width: 900px) {
-    .hero-foot {
+    .results-grid {
       grid-template-columns: 1fr;
-      max-width: 100%;
     }
 
     .ornament {
