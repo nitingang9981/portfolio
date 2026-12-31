@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
-import { getCollection } from 'astro:content';
+import { getCollection, render } from 'astro:content';
 import DiagramPipeline from '../../components/diagrams/DiagramPipeline.astro';
 import DiagramLeadGen from '../../components/diagrams/DiagramLeadGen.astro';
 import DiagramAI from '../../components/diagrams/DiagramAI.astro';
@@ -11,20 +11,20 @@ import DiagramLLM from '../../components/diagrams/DiagramLLM.astro';
 export async function getStaticPaths() {
   const projects = await getCollection('projects');
   return projects.map((project) => ({
-    params: { slug: project.slug },
+    params: { slug: project.id },
     props: { project },
   }));
 }
 
 const { project } = Astro.props;
-const { Content } = await project.render();
+const { Content } = await render(project);
 
 const Diagram = {
   'pipeline-commissioning-platform': DiagramPipeline,
   'lead-gen-data-platform': DiagramLeadGen,
   'ai-sdlc-transformation': DiagramAI,
   'llm-product-assistant': DiagramLLM,
-}[project.slug as string];
+}[project.id as string];
 ---
 
 <BaseLayout title={`${project.data.title} — Nitin Gangasagar`} description={project.data.summary}>

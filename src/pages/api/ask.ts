@@ -6,7 +6,7 @@ import { isPrivate, isTrick, plain, problem, type Paragraph, type Passage } from
 export const prerender = false;
 
 const MODEL = 'openai/gpt-oss-120b';
-const PER_VISITOR = process.env.VERCEL_ENV === 'preview' ? 45 : 15; // typed questions a day; more on previews, for testing
+const PER_VISITOR = 15; // typed questions a day
 const TOTAL = 60; // for everyone, kept under Groq's free daily allowance
 const byId = new Map((passages as Passage[]).map((p) => [p.id, p]));
 
@@ -49,7 +49,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   if (!url || !key || !env.GROQ_API_KEY) return reply({ kind: 'off' });
 
   const origin = request.headers.get('origin');
-  if (!origin || new URL(origin).host !== request.headers.get('host')) return reply({ kind: 'off' }, 403);
+  if (!origin || !URL.canParse(origin) || new URL(origin).host !== request.headers.get('host')) return reply({ kind: 'off' }, 403);
 
   let question = '';
   try {
@@ -73,10 +73,13 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   };
 
   try {
-    const day = new Date().toISOString().slice(0, 10);
-    const visitor = createHmac('sha256', key).update(`${day}|${clientAddress}`).digest('hex').slice(0, 32);
-    const turn = await supabase('/rest/v1/rpc/take_turn', { p_visitor: visitor, p_per_visitor: PER_VISITOR, p_total: TOTAL });
-    if (turn !== 'ok') return reply({ kind: 'limit' });
+    // Previews need a Vercel login, so tests there don't use up visitors' questions.
+    if (env.VERCEL_ENV !== 'preview') {
+      const day = new Date().toISOString().slice(0, 10);
+      const visitor = createHmac('sha256', key).update(`${day}|${clientAddress}`).digest('hex').slice(0, 32);
+      const turn = await supabase('/rest/v1/rpc/take_turn', { p_visitor: visitor, p_per_visitor: PER_VISITOR, p_total: TOTAL });
+      if (turn !== 'ok') return reply({ kind: 'limit' });
+    }
 
     const { embeddings } = await supabase('/functions/v1/embed', { input: [question] });
     const matches: { id: string }[] = await supabase('/rest/v1/rpc/match_passages', { query: JSON.stringify(embeddings[0]), n: 20 });

@@ -31,7 +31,7 @@ const sorted = projects.sort((a, b) => a.data.order - b.data.order);
 
       {
         sorted.map((project, i) => (
-          <a href={`/work/${project.slug}`} class="row">
+          <a href={`/work/${project.id}`} class="row">
             <span class="col-index">{String(i + 1).padStart(2, '0')}</span>
             <span class="col-title">
               <span class="title-text">{project.data.title}</span>
