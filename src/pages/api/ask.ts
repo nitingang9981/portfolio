@@ -83,35 +83,44 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
     const found = matches.map((m) => byId.get(m.id)).filter((p): p is Passage => !!p).slice(0, 6);
     if (!found.length) return reply({ kind: 'off' });
 
-    const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-      method: 'POST',
-      headers: { authorization: `Bearer ${env.GROQ_API_KEY}`, 'content-type': 'application/json' },
-      body: JSON.stringify({
-        model: MODEL,
-        temperature: 0.2,
-        reasoning_effort: 'low',
-        max_completion_tokens: 1200,
-        response_format: { type: 'json_schema', json_schema: { name: 'answer', strict: true, schema: SCHEMA } },
-        messages: [
-          { role: 'system', content: RULES },
-          {
-            role: 'user',
-            content: `${found.map((p, i) => `[${i + 1}] ${p.title}, ${p.section}: ${p.text}`).join('\n\n')}\n\nVisitor's question: ${JSON.stringify(question)}`,
-          },
-        ],
-      }),
-      signal: AbortSignal.timeout(18000),
-    });
-    if (res.status === 429) return reply({ kind: 'busy' });
-    if (!res.ok) throw new Error(`groq ${res.status} ${(await res.text()).slice(0, 200)}`);
+    const messages = [
+      { role: 'system', content: RULES },
+      {
+        role: 'user',
+        content: `${found.map((p, i) => `[${i + 1}] ${p.title}, ${p.section}: ${p.text}`).join('\n\n')}\n\nVisitor's question: ${JSON.stringify(question)}`,
+      },
+    ];
+    let out: { answered: boolean; paragraphs: Paragraph[] } | undefined;
+    // One second chance when the draft doesn't match the passages it cites.
+    for (let attempt = 1; ; attempt++) {
+      const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+        method: 'POST',
+        headers: { authorization: `Bearer ${env.GROQ_API_KEY}`, 'content-type': 'application/json' },
+        body: JSON.stringify({
+          model: MODEL,
+          temperature: 0.2,
+          reasoning_effort: 'low',
+          max_completion_tokens: 1200,
+          response_format: { type: 'json_schema', json_schema: { name: 'answer', strict: true, schema: SCHEMA } },
+          messages,
+        }),
+        signal: AbortSignal.timeout(9000),
+      });
+      if (res.status === 429) return reply({ kind: attempt === 1 ? 'busy' : 'decline' });
+      if (!res.ok) throw new Error(`groq ${res.status} ${(await res.text()).slice(0, 200)}`);
 
-    const out = JSON.parse((await res.json()).choices[0].message.content) as { answered: boolean; paragraphs: Paragraph[] };
-    if (!out.answered) return reply({ kind: 'decline' });
-    const why = problem(out.paragraphs, found);
-    if (why) {
+      const content: string = (await res.json()).choices[0].message.content;
+      out = JSON.parse(content) as { answered: boolean; paragraphs: Paragraph[] };
+      if (!out.answered) return reply({ kind: 'decline' });
+      const why = problem(out.paragraphs, found);
+      if (!why) break;
       // The detail could echo a visitor's words, so only previews log it.
-      console.warn(`ask: answer dropped by the source check${env.VERCEL_ENV === 'preview' ? ` (${why})` : ''}`);
-      return reply({ kind: 'decline' });
+      console.warn(`ask: draft ${attempt} failed the source check${env.VERCEL_ENV === 'preview' ? ` (${why})` : ''}`);
+      if (attempt === 2) return reply({ kind: 'decline' });
+      messages.push(
+        { role: 'assistant', content },
+        { role: 'user', content: `That draft failed the source check: ${why}. A paragraph uses it but the passages it cites don't contain it. Cite every passage a paragraph draws on, or remove the claim. Reply with the corrected answer.` },
+      );
     }
 
     const order = [...new Set(out.paragraphs.flatMap((p) => p.sources))];
