@@ -5,7 +5,7 @@ import { isGrounded, isPrivate, isTrick, type Passage } from '../src/lib/check.t
 const found: Passage[] = [
   { id: 'a', title: 'Self-Serve Pipeline Platform', href: '/x', section: 'Outcome', text: 'Pipeline delivery time dropped from 2+ sprints to near real-time at Pennymac.' },
   { id: 'b', title: 'About', href: '/about', section: 'Expertise', text: 'Snowflake · AWS · SQL · Python.' },
-  { id: 'c', title: 'Self-Serve Pipeline Platform', href: '/x', section: 'Outcome', text: 'Platform sustains 99.9% uptime SLA serving 50K+ daily requests. $2M+ revenue.' },
+  { id: 'c', title: 'Self-Serve Pipeline Platform', href: '/x', section: 'Outcome', text: 'Ran OKR sessions. Platform sustains 99.9% uptime SLA serving 50K+ daily requests. $2M+ revenue.' },
 ];
 const one = (text: string, sources = [1]) => isGrounded([{ text, sources }], found);
 
@@ -15,7 +15,7 @@ test('keeps answers that match their sources', () => {
   assert.ok(one('Yes. I’m strongest in Snowflake and Python’s ecosystem.', [2]));
 });
 test('reads the same number in different forms', () => {
-  for (const t of ['It serves over 50,000 requests a day at 99.9% uptime.', 'It serves 50K+ requests.', 'It serves 50 thousand requests and drove $2 million.', 'The Self\u2011Serve platform holds 99.9\u202f% uptime.']) assert.ok(one(t, [3]), t);
+  for (const t of ['It serves over 50,000 requests a day at 99.9% uptime.', 'It serves 50K+ requests.', 'I set OKRs first.', 'It serves 50 thousand requests and drove $2 million.', 'The Self\u2011Serve platform holds 99.9\u202f% uptime.']) assert.ok(one(t, [3]), t);
   for (const t of ['It serves 50 requests.', 'It serves 500,000 requests.', 'It holds 99.99% uptime.', 'It is 10x faster.', 'It drove $2 billion.']) assert.ok(!one(t, [3]), t);
 });
 test('drops invented numbers, names and missing sources', () => {

@@ -23,19 +23,26 @@ const numbers = (s: string) =>
     Math.round(Number(m[1].replace(/,/g, '') + (m[2] ?? '')) * (scale[(m[3] ?? m[4] ?? '').toLowerCase()] ?? 1) * 1000) / 1000,
   );
 
-/** Every paragraph needs a source, and every number and name in it must appear in the passages it cites. */
-export function isGrounded(paragraphs: Paragraph[], found: Passage[]): boolean {
-  if (!paragraphs.length || paragraphs.length > 4) return false;
-  return paragraphs.every(({ text: raw, sources }) => {
+// "OKRs" and "OKR" are the same name.
+const single = (w: string) => (w.length > 3 ? w.replace(/s$/, '') : w);
+
+/** Why an answer can't be shown, or null if it can. Every paragraph needs a source, and every number and name in it must appear in the passages it cites. */
+export function problem(paragraphs: Paragraph[], found: Passage[]): string | null {
+  if (!paragraphs.length || paragraphs.length > 4) return 'length';
+  for (const { text: raw, sources } of paragraphs) {
     const text = plain(raw);
-    if (!text.trim() || text.length > 700 || !sources.length) return false;
-    if (sources.some((n) => !Number.isInteger(n) || n < 1 || n > found.length)) return false;
+    if (!text || text.length > 700) return 'length';
+    if (!sources.length || sources.some((n) => !Number.isInteger(n) || n < 1 || n > found.length)) return 'source';
     const cited = sources.map((n) => found[n - 1]).map((p) => `${p.title} ${p.section} ${p.text}`).join(' ');
-    const known = words(cited);
+    const known = new Set([...words(cited)].map(single));
     const cites = new Set(numbers(cited));
-    if (numbers(text).some((n) => !cites.has(n))) return false;
+    const number = numbers(text).find((n) => !cites.has(n));
+    if (number !== undefined) return `number ${number}`;
     // Capitalised words that don't start a sentence are treated as names.
     const names = [...text.matchAll(/(?<![.!?:]\s|^|[“"(]\s?)\b[A-Z][A-Za-z0-9]*/g)].map((m) => m[0].toLowerCase());
-    return names.every((name) => known.has(name) || allowed.has(name));
-  });
+    const name = names.find((n) => !known.has(single(n)) && !allowed.has(n));
+    if (name) return `name ${name}`;
+  }
+  return null;
 }
+export const isGrounded = (paragraphs: Paragraph[], found: Passage[]) => problem(paragraphs, found) === null;

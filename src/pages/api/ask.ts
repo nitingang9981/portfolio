@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 import { createHmac } from 'node:crypto';
 import passages from '../../data/passages.json';
-import { isGrounded, isPrivate, isTrick, plain, type Paragraph, type Passage } from '../../lib/check';
+import { isPrivate, isTrick, plain, problem, type Paragraph, type Passage } from '../../lib/check';
 
 export const prerender = false;
 
@@ -107,8 +107,10 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
 
     const out = JSON.parse((await res.json()).choices[0].message.content) as { answered: boolean; paragraphs: Paragraph[] };
     if (!out.answered) return reply({ kind: 'decline' });
-    if (!isGrounded(out.paragraphs, found)) {
-      console.warn('ask: answer dropped by the source check');
+    const why = problem(out.paragraphs, found);
+    if (why) {
+      // The detail could echo a visitor's words, so only previews log it.
+      console.warn(`ask: answer dropped by the source check${env.VERCEL_ENV === 'preview' ? ` (${why})` : ''}`);
       return reply({ kind: 'decline' });
     }
 
