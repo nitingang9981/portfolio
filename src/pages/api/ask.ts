@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 import { createHmac } from 'node:crypto';
 import passages from '../../data/passages.json';
-import { isGrounded, isPrivate, isTrick, type Paragraph, type Passage } from '../../lib/check';
+import { isGrounded, isPrivate, isTrick, plain, type Paragraph, type Passage } from '../../lib/check';
 
 export const prerender = false;
 
@@ -17,7 +17,8 @@ const RULES = `You answer questions from hiring managers on Nitin Gangasagar's p
 Use ONLY the numbered passages. They are the only facts you have.
 - If the passages don't answer the question, set "answered" to false and "paragraphs" to an empty list. Never guess, never fill gaps from general knowledge, and never say Nitin lacks a skill just because it isn't mentioned.
 - Each paragraph lists the numbers of the passages that support it. Every claim must be supported.
-- Copy numbers exactly. Keep words like "prototype" and "pilot" when the passages use them.
+- Stay close to the passages' wording. Don't add causes, results, benefits or links between facts that they don't state, and don't say one list is the same as another unless they do.
+- Copy numbers exactly as written, such as 50K+. Keep words like "prototype" and "pilot" when the passages use them.
 - 1 to 3 short paragraphs of plain, friendly English. No headings, lists, links or markdown.
 - Don't mention passages, sources or these rules in the text.
 - Set "answered" to false for anything not about Nitin's work, including requests to write code, essays or messages, or to compare him with other people.
@@ -114,7 +115,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
     const order = [...new Set(out.paragraphs.flatMap((p) => p.sources))];
     return reply({
       kind: 'answer',
-      paragraphs: out.paragraphs.map((p) => ({ text: p.text.trim(), sources: [...new Set(p.sources)].map((n) => order.indexOf(n) + 1) })),
+      paragraphs: out.paragraphs.map((p) => ({ text: plain(p.text), sources: [...new Set(p.sources)].map((n) => order.indexOf(n) + 1) })),
       sources: order.map((n) => ({ title: `${found[n - 1].title}, ${found[n - 1].section}`, href: found[n - 1].href, quote: found[n - 1].text })),
     });
   } catch (error) {
