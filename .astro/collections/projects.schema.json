@@ -1,74 +1,67 @@
 {
-  "$ref": "#/definitions/projects",
-  "definitions": {
-    "projects": {
-      "type": "object",
-      "properties": {
-        "title": {
-          "type": "string"
-        },
-        "client": {
-          "type": "string"
-        },
-        "year": {
-          "type": "string"
-        },
-        "role": {
-          "type": "string"
-        },
-        "tags": {
-          "type": "array",
-          "items": {
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "client": {
+      "type": "string"
+    },
+    "year": {
+      "type": "string"
+    },
+    "role": {
+      "type": "string"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "summary": {
+      "type": "string"
+    },
+    "cover": {
+      "type": "string"
+    },
+    "metrics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          },
+          "label": {
             "type": "string"
           }
         },
-        "summary": {
-          "type": "string"
-        },
-        "cover": {
-          "type": "string"
-        },
-        "metrics": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "properties": {
-              "value": {
-                "type": "string"
-              },
-              "label": {
-                "type": "string"
-              }
-            },
-            "required": [
-              "value",
-              "label"
-            ],
-            "additionalProperties": false
-          }
-        },
-        "featured": {
-          "type": "boolean",
-          "default": false
-        },
-        "order": {
-          "type": "number",
-          "default": 0
-        },
-        "$schema": {
-          "type": "string"
-        }
-      },
-      "required": [
-        "title",
-        "client",
-        "year",
-        "role",
-        "tags",
-        "summary"
-      ],
-      "additionalProperties": false
+        "required": [
+          "value",
+          "label"
+        ]
+      }
+    },
+    "featured": {
+      "default": false,
+      "type": "boolean"
+    },
+    "order": {
+      "default": 0,
+      "type": "number"
+    },
+    "$schema": {
+      "type": "string"
     }
   },
-  "$schema": "http://json-schema.org/draft-07/schema#"
+  "required": [
+    "title",
+    "client",
+    "year",
+    "role",
+    "tags",
+    "summary"
+  ]
 }
