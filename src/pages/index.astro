@@ -4,6 +4,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import AskNitin from '../components/AskNitin.astro';
+import HowItWorks from '../components/HowItWorks.astro';
 import { getCollection } from 'astro:content';
 
 const allProjects = await getCollection('projects');
@@ -17,33 +18,28 @@ const featured = allProjects
 
   <!-- HERO -->
   <section class="hero">
-    <div class="container">
-      <p class="eyebrow reveal" style="animation-delay: 0.1s">
-        ◐ Senior Technical PM · Data Platforms · AI
-      </p>
+    <div class="container hero-grid">
+      <div class="hero-main">
+        <p class="eyebrow reveal" style="animation-delay: 0.1s">
+          ◐ Senior Technical PM · Data Platforms · AI
+        </p>
 
-      <h1 class="display reveal" style="animation-delay: 0.25s">
-        Ask my agent about <em>my&nbsp;work.</em>
-      </h1>
+        <h1 class="display reveal" style="animation-delay: 0.25s">
+          Ask my agent about <em>my&nbsp;work.</em>
+        </h1>
 
-      <p class="intro reveal" style="animation-delay: 0.4s">
-        Grounded in my real projects. Every answer shows its source.
-      </p>
+        <p class="intro reveal" style="animation-delay: 0.4s">
+          Grounded in my real projects. Every answer shows its source.
+        </p>
 
-      <div class="reveal" style="animation-delay: 0.5s">
-        <AskNitin />
+        <div class="reveal" style="animation-delay: 0.5s">
+          <AskNitin />
+        </div>
       </div>
-    </div>
 
-    <!-- Decorative ornament -->
-    <div class="ornament" aria-hidden="true">
-      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="100" cy="100" r="98" fill="none" stroke="currentColor" stroke-width="0.5" />
-        <circle cx="100" cy="100" r="70" fill="none" stroke="currentColor" stroke-width="0.5" />
-        <circle cx="100" cy="100" r="40" fill="none" stroke="currentColor" stroke-width="0.5" />
-        <line x1="100" y1="2" x2="100" y2="198" stroke="currentColor" stroke-width="0.3" />
-        <line x1="2" y1="100" x2="198" y2="100" stroke="currentColor" stroke-width="0.3" />
-      </svg>
+      <div class="hero-side reveal" style="animation-delay: 0.65s">
+        <HowItWorks />
+      </div>
     </div>
   </section>
 
@@ -118,8 +114,19 @@ const featured = allProjects
   /* HERO */
   .hero {
     position: relative;
-    overflow-x: clip; /* keeps the ornament from widening the page */
     padding: clamp(2.5rem, 6vw, 5rem) 0 clamp(3rem, 6vw, 5rem);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 27rem);
+    gap: clamp(2rem, 4vw, 4rem);
+    align-items: start;
+  }
+
+  .hero-side {
+    position: sticky;
+    top: 5.5rem;
   }
 
   .hero .eyebrow {
@@ -128,7 +135,7 @@ const featured = allProjects
 
   .hero h1 {
     max-width: 12ch;
-    font-size: clamp(2.9rem, 8vw, 6.5rem);
+    font-size: clamp(2.9rem, 6vw, 5.75rem);
     line-height: 1;
     margin-bottom: var(--space-3);
   }
@@ -138,23 +145,6 @@ const featured = allProjects
     line-height: 1.5;
     color: var(--ink-soft);
     margin-bottom: 1.75rem;
-  }
-
-  .ornament {
-    position: absolute;
-    top: 10%;
-    right: -3%;
-    width: 280px;
-    height: 280px;
-    color: var(--accent);
-    opacity: 0.35;
-    animation: rotate 60s linear infinite;
-    pointer-events: none;
-  }
-
-  @keyframes rotate {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
   }
 
   /* RESULTS */
@@ -264,16 +254,20 @@ const featured = allProjects
   }
 
   /* RESPONSIVE */
-  @media (max-width: 900px) {
-    .results-grid {
+  @media (max-width: 1080px) {
+    .hero-grid {
       grid-template-columns: 1fr;
     }
 
-    .ornament {
-      width: 180px;
-      height: 180px;
-      top: 5%;
-      right: -10%;
+    .hero-side {
+      position: static;
+      max-width: 34rem;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .results-grid {
+      grid-template-columns: 1fr;
     }
 
     .work-grid {
