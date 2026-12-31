@@ -6,7 +6,7 @@ import { isGrounded, isPrivate, isTrick, plain, type Paragraph, type Passage } f
 export const prerender = false;
 
 const MODEL = 'openai/gpt-oss-120b';
-const PER_VISITOR = 15; // typed questions a day
+const PER_VISITOR = process.env.VERCEL_ENV === 'preview' ? 45 : 15; // typed questions a day; more on previews, for testing
 const TOTAL = 60; // for everyone, kept under Groq's free daily allowance
 const byId = new Map((passages as Passage[]).map((p) => [p.id, p]));
 
