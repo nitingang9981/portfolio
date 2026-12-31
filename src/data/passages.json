@@ -1,0 +1,184 @@
+[
+  {
+    "id": "864ee0becde1ec68",
+    "title": "AI-Native SDLC Transformation",
+    "href": "/work/ai-sdlc-transformation",
+    "section": "Summary",
+    "text": "Led organizational AI adoption by restructuring repositories to be agent-ready and integrating Cursor and Devin into the engineering SDLC — doubling sprint velocity company-wide. Client: Pennymac. Year: 2026. Role: Senior Technical Product Manager."
+  },
+  {
+    "id": "2fca941cbe3f986e",
+    "title": "AI-Native SDLC Transformation",
+    "href": "/work/ai-sdlc-transformation",
+    "section": "Problem",
+    "text": "Engineering teams were writing code the same way they had for years, while AI-assisted development tools had matured to the point where they could meaningfully accelerate delivery. There was no organizational strategy for adoption, no standards for AI-ready codebases, and no shared playbook."
+  },
+  {
+    "id": "8755472763f0140f",
+    "title": "AI-Native SDLC Transformation",
+    "href": "/work/ai-sdlc-transformation",
+    "section": "Approach",
+    "text": "I framed this as a product problem, not a tooling problem. I started by auditing the existing repository structure and identifying what made codebases difficult for AI agents to navigate — poor modularity, inconsistent naming, missing context files. I then defined a refactoring standard for AI-agent-readiness and drove its adoption across engineering teams. On the tooling side, I evaluated Cursor and Devin, ran pilots with two engineering squads, measured velocity impact, and built the business case for company-wide rollout. I created onboarding documentation, ran enablement sessions, and iterated on the workflow as teams gave feedback."
+  },
+  {
+    "id": "8eb01b36e27a8648",
+    "title": "AI-Native SDLC Transformation",
+    "href": "/work/ai-sdlc-transformation",
+    "section": "Outcome",
+    "text": "Doubled sprint velocity across engineering teams after Cursor and Devin integration. Recognized as Top 5 AI Adopter at Pennymac — invited by CIO to present AI success stories company-wide. LLM-powered Product Assistant prototype freed 40+ hours/week of cross-team capacity by automating recurring PM, PO, and analyst workflows. Established the AI-ready codebase standard now used as the baseline for all new repositories."
+  },
+  {
+    "id": "3a5dae1cdeac7eee",
+    "title": "How I built Ask Nitin",
+    "href": "/work/how-i-built-ask-nitin",
+    "section": "Summary",
+    "text": "An agent on my homepage that answers questions about my work and shows where each answer came from. Client: Personal project. Year: 2026. Role: Product & build."
+  },
+  {
+    "id": "c164796dcce976f3",
+    "title": "How I built Ask Nitin",
+    "href": "/work/how-i-built-ask-nitin",
+    "section": "Problem",
+    "text": "Hiring managers spend very little time on a portfolio. A static page can list AI work, but it can't show how I think about accuracy, safety or cost."
+  },
+  {
+    "id": "202be5e19eff71ee",
+    "title": "How I built Ask Nitin",
+    "href": "/work/how-i-built-ask-nitin",
+    "section": "Approach",
+    "text": "I started with a requirements document and a clickable mock, then split the build into small steps that can each go live. I'm building it with Claude. Accuracy comes first, because one invented claim about me would cost more than the agent gains. So every answer has to point to a public page, and when there's no source, the agent says so."
+  },
+  {
+    "id": "e825e9bd71998304",
+    "title": "How I built Ask Nitin",
+    "href": "/work/how-i-built-ask-nitin",
+    "section": "Where it stands",
+    "text": "The suggested questions use answers I approved in advance. Anything else goes through retrieval: a vector search finds the closest passages from my public pages, and a language model answers from those passages only. Before an answer appears, code checks that every paragraph cites a passage and that every number and name in it is really there. If not, the agent says it can't find an answer. It runs on free services, so there's a daily limit on typed questions. Next I'll publish how it scores on a fixed set of test questions."
+  },
+  {
+    "id": "7742399a5f3afd98",
+    "title": "Lead Gen Data Platform",
+    "href": "/work/lead-gen-data-platform",
+    "section": "Summary",
+    "text": "Owned the roadmap for real-time data products supporting mortgage lead generation — driving $2M+ in incremental revenue and a 13% lift in lead conversion rate. Client: Pennymac. Year: 2025. Role: Data Product Manager."
+  },
+  {
+    "id": "c65e496c916f9c3f",
+    "title": "Lead Gen Data Platform",
+    "href": "/work/lead-gen-data-platform",
+    "section": "Problem",
+    "text": "Pennymac's fintech channel depended on data products that were too slow and too coarse to enable effective lead targeting. Conversion rates were stagnant, decisioning was delayed, and the underlying pipelines couldn't keep pace with volume."
+  },
+  {
+    "id": "b2365453839060f3",
+    "title": "Lead Gen Data Platform",
+    "href": "/work/lead-gen-data-platform",
+    "section": "Approach",
+    "text": "I took ownership of the full product roadmap for lead generation data, starting with a ground-up audit of what data was available, what was missing, and where the decisioning gaps were. I ran OKR alignment sessions with marketing and analytics to define the right success metrics, then partnered with engineering to redesign the pipeline architecture for real-time throughput. I prioritized a phased MVP strategy — launching with the highest-value data signals first to prove ROI quickly, then expanding scope each quarter based on observed conversion data."
+  },
+  {
+    "id": "854dda41544169a7",
+    "title": "Lead Gen Data Platform",
+    "href": "/work/lead-gen-data-platform",
+    "section": "Outcome",
+    "text": "$2M+ incremental revenue driven through targeted data product initiatives. 13% lift in lead conversion QoQ through OKR-aligned roadmap execution. Real-time pipelines shipped at 200% of prior performance benchmarks. MVP delivered 60% of projected business value within Q1, enabling faster commitment to full build-out."
+  },
+  {
+    "id": "3cd57d9ea7e1b164",
+    "title": "LLM Product Assistant",
+    "href": "/work/llm-product-assistant",
+    "section": "Summary",
+    "text": "Prototyped and shipped an LLM-powered assistant for PMs, POs, and analysts — automating recurring workflows and freeing 40+ hours per week of cross-team capacity. Client: Pennymac. Year: 2026. Role: Senior Technical Product Manager."
+  },
+  {
+    "id": "fb572f26df9ecef4",
+    "title": "LLM Product Assistant",
+    "href": "/work/llm-product-assistant",
+    "section": "Problem",
+    "text": "Product managers, product owners, and analysts at Pennymac spent significant time every week on repeatable, low-leverage work: drafting status updates, summarizing sprint outcomes, parsing data requests, and answering recurring questions about roadmap state. The work was necessary but not differentiated."
+  },
+  {
+    "id": "aab62976668ed369",
+    "title": "LLM Product Assistant",
+    "href": "/work/llm-product-assistant",
+    "section": "Approach",
+    "text": "I identified the highest-frequency recurring tasks through a structured audit across PM, PO, and analyst workflows — cataloging what was being done, how often, and how much cognitive load it actually required. From that list, I scoped an MVP around the top five automation candidates. I prototyped an LLM-powered agent web app that could ingest context about the current roadmap, sprint state, and team documentation, then respond to natural-language queries and generate first drafts for recurring artifacts. I owned the product spec, ran the pilot with three teams, and iterated on the prompt architecture based on output quality feedback."
+  },
+  {
+    "id": "38e4e77fd7b321e2",
+    "title": "LLM Product Assistant",
+    "href": "/work/llm-product-assistant",
+    "section": "Outcome",
+    "text": "40+ hours per week of cross-team capacity recovered — time now redirected to higher-leverage product work. Adopted across PM, PO, and analyst functions within the pilot quarter. Informed the company's broader AI-tooling strategy; findings presented to senior leadership as part of the Top 5 AI Adopter recognition. Established a pattern for agentic workflow design now applied to other internal tooling initiatives."
+  },
+  {
+    "id": "8f6fa9c369a0c414",
+    "title": "Self-Serve Pipeline Platform",
+    "href": "/work/pipeline-commissioning-platform",
+    "section": "Summary",
+    "text": "Designed and shipped a self-serve data pipeline commissioning platform that eliminated engineering bottlenecks and reduced delivery from 2+ sprints to near real-time. Client: Pennymac. Year: 2026. Role: Senior Technical Product Manager."
+  },
+  {
+    "id": "521c68d20f3a9dfa",
+    "title": "Self-Serve Pipeline Platform",
+    "href": "/work/pipeline-commissioning-platform",
+    "section": "Problem",
+    "text": "Internal teams at Pennymac needed new data pipelines to connect sources — S3 buckets, REST APIs, databases, EventBridge, SQS — to downstream sinks like Snowflake and Kinesis. Every request went through a queue. Delivery took 2+ sprints, and engineering was the bottleneck for work that shouldn't have required them."
+  },
+  {
+    "id": "d1c710b96f5f8841",
+    "title": "Self-Serve Pipeline Platform",
+    "href": "/work/pipeline-commissioning-platform",
+    "section": "Approach",
+    "text": "I owned the product strategy and roadmap for a self-serve commissioning platform that let internal teams define, configure, and launch pipelines themselves. I worked closely with engineering to define the source/sink abstraction layer, wrote the PRD establishing supported connectors and the UX for configuration, and drove alignment across data engineering, platform, and business stakeholder teams. Key decisions I drove: standardized connector interface regardless of source type, opinionated defaults to reduce configuration errors, and an observability layer built in from day one rather than bolted on later."
+  },
+  {
+    "id": "dad21c76fcc28241",
+    "title": "Self-Serve Pipeline Platform",
+    "href": "/work/pipeline-commissioning-platform",
+    "section": "Outcome",
+    "text": "Pipeline delivery time dropped from 2+ sprints to near real-time. Engineering bottleneck eliminated — internal teams self-serve without opening a ticket. Platform sustains 99.9% uptime SLA serving 50K+ daily requests across enterprise systems. Adopted by marketing, lead gen, and CRM teams within the first quarter of launch."
+  },
+  {
+    "id": "2f2690130947d541",
+    "title": "About",
+    "href": "/about",
+    "section": "Summary",
+    "text": "Senior Technical Product Manager with 10+ years building data platforms, enterprise APIs, and AI-native products on AWS and Snowflake."
+  },
+  {
+    "id": "3a51e89332d41111",
+    "title": "About",
+    "href": "/about",
+    "section": "Expertise",
+    "text": "Data Platform & Pipeline Products. Technical & API Product Management. AI-Assisted Development & Agentic Workflows. Product Strategy, OKRs & Roadmapping. Snowflake · AWS · SQL · Python."
+  },
+  {
+    "id": "d8a41aecafad0a3f",
+    "title": "About",
+    "href": "/about",
+    "section": "Experience",
+    "text": "Senior Technical PM — Pennymac 2023 – Present. Technical PM — Pennymac 2023. Data Product Manager — Pennymac 2019 – 2022. Product Analyst, ML & Data — G2, Chicago 2018 – 2019. Sr. Product Analyst — Cognizant, Pune 2012 – 2015."
+  },
+  {
+    "id": "d87ca45b308df9dc",
+    "title": "About",
+    "href": "/about",
+    "section": "Education",
+    "text": "M.S. Information Technology & Management — UT Dallas GPA 3.9. B.Tech Electrical Engineering — COEP, Pune."
+  },
+  {
+    "id": "cb253a681b48a2b5",
+    "title": "About",
+    "href": "/about",
+    "section": "Certifications & Recognition",
+    "text": "Top 5 AI Adopter at Pennymac — CIO-recognized. Certified Scrum Product Owner (CSPO). AWS Certified Cloud Practitioner. Product Roadmapping & Launches (PRC). Maharashtra Government Excellence Scholarship."
+  },
+  {
+    "id": "0fd3e2f7c27e74bf",
+    "title": "Contact",
+    "href": "/contact",
+    "section": "Location",
+    "text": "Based in Los Angeles, CA. Open to relocation."
+  }
+]

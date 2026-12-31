@@ -21,6 +21,8 @@ Accuracy comes first, because one invented claim about me would cost more than t
 
 ## Where it stands
 
-Every answer in this version was written in advance and links to the page it came from. The site won't publish if a quoted source no longer matches the page.
+The suggested questions use answers I approved in advance. Anything else goes through retrieval: a vector search finds the closest passages from my public pages, and a language model answers from those passages only.
 
-Next come live AI answers to typed questions. They'll need to pass a set of test questions first, and they'll run behind safety checks, visitor limits and a fixed monthly budget.
+Before an answer appears, code checks that every paragraph cites a passage and that every number and name in it is really there. If not, the agent says it can't find an answer. It runs on free services, so there's a daily limit on typed questions.
+
+Next I'll publish how it scores on a fixed set of test questions.
