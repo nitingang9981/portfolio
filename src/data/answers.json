@@ -101,7 +101,7 @@
           ]
         },
         {
-          "text": "This first version uses answers I approved in advance, so it can’t make anything up. Live AI answers come next, behind safety checks and a spending cap.",
+          "text": "The suggested questions use answers I approved in advance. For anything else, a vector search finds the closest passages from my public pages, and a language model answers from those only. If an answer doesn’t match its sources, the agent won’t show it.",
           "sources": [
             "built-now"
           ]
@@ -393,7 +393,7 @@
       "title": "How I built Ask Nitin",
       "href": "/work/how-i-built-ask-nitin",
       "file": "src/content/projects/how-i-built-ask-nitin.md",
-      "quote": "Every answer in this version was written in advance and links to the page it came from."
+      "quote": "a vector search finds the closest passages from my public pages, and a language model answers from those passages only."
     }
   }
 }

@@ -1,0 +1,23 @@
+// Turns text into vectors with Supabase's built-in gte-small model.
+// Supabase checks the token's signature. This also requires the server's own role.
+const model = new Supabase.ai.Session('gte-small');
+
+function role(req: Request): string | undefined {
+  try {
+    const part = req.headers.get('authorization')!.split(' ')[1].split('.')[1];
+    return JSON.parse(atob(part.replace(/-/g, '+').replace(/_/g, '/'))).role;
+  } catch {
+    return undefined;
+  }
+}
+
+Deno.serve(async (req) => {
+  if (role(req) !== 'service_role') return new Response('Forbidden', { status: 403 });
+  const { input } = await req.json();
+  if (!Array.isArray(input) || input.length > 8) return new Response('Bad request', { status: 400 });
+  const embeddings = [];
+  for (const text of input) {
+    embeddings.push(await model.run(String(text).slice(0, 4000), { mean_pool: true, normalize: true }));
+  }
+  return Response.json({ embeddings });
+});

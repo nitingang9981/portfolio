@@ -35,7 +35,7 @@ const matching = JSON.stringify(data.answers.map(({ id, question, keywords }) =>
   </div>
 
   <div class="foot">
-    <p>This is an agent, not me live. For now it gives answers I’ve saved, each with its source.</p>
+    <p>This is an AI agent, not me live. It answers from my public pages and shows its sources.</p>
     <button type="button" class="reset" hidden>Start over</button>
   </div>
   <noscript><p class="foot">The chat needs JavaScript. You can still read the case studies below.</p></noscript>
@@ -49,13 +49,32 @@ const matching = JSON.stringify(data.answers.map(({ id, question, keywords }) =>
 
   <template data-template="fallback">
     <div class="a">
-      <p>I don’t have a saved answer for that, so I won’t guess. You can <a class="mail" href="mailto:nitin.gangasagar@gmail.com">email me your question</a>.</p>
+      <p><span class="why">I can’t find that in my public pages, so I won’t guess.</span> You can <a class="mail" href="mailto:nitin.gangasagar@gmail.com">email me your question</a>.</p>
       <div class="chips next">
         <button type="button" class="chip small" data-ask="shipped">{question('shipped')}</button>
         <button type="button" class="chip small" data-ask="case">{question('case')}</button>
       </div>
     </div>
   </template>
+
+  <template data-template="live">
+    <div class="a">
+      <p class="note">Written by AI from the sources below.</p>
+      <div class="chips next">
+        <button type="button" class="chip small" data-ask="shipped">{question('shipped')}</button>
+        <button type="button" class="chip small" data-ask="case">{question('case')}</button>
+      </div>
+    </div>
+  </template>
+  <template data-template="live-paragraph"><p><span></span> <span class="cites"></span></p></template>
+  <template data-template="live-cite"><button type="button" class="cite" aria-expanded="false"></button></template>
+  <template data-template="live-source">
+    <div class="source" hidden>
+      <p class="source-title"><span></span><a></a></p>
+      <p class="source-quote"></p>
+    </div>
+  </template>
+  <template data-template="waiting"><p class="note">Searching my work…</p></template>
 
   {answers.map((a) => (
     <template data-answer={a.id} data-question={a.question}>
@@ -117,21 +136,87 @@ const matching = JSON.stringify(data.answers.map(({ id, question, keywords }) =>
     return scored[0]?.e;
   }
 
-  function show(text: string, id?: string, closest?: string) {
+  type Live = { kind: string; paragraphs: { text: string; sources: number[] }[]; sources: { title: string; href: string; quote: string }[] };
+
+  const reasons: Record<string, string> = {
+    private: 'That one is better answered by me directly.',
+    limit: 'I’ve reached today’s limit for typed questions. The suggested ones still work.',
+    busy: 'A few people are asking at once. Try again in a minute.',
+  };
+
+  function fallback(text: string, kind = 'decline') {
+    const answer = copy('[data-template="fallback"]');
+    if (reasons[kind]) answer.querySelector('.why')!.textContent = reasons[kind];
+    const mail = answer.querySelector<HTMLAnchorElement>('.mail')!;
+    mail.href += `?subject=${encodeURIComponent('Question from your portfolio')}&body=${encodeURIComponent(text)}`;
+    return answer;
+  }
+
+  function live(result: Live) {
+    const answer = copy('[data-template="live"]');
+    const note = answer.querySelector('.note')!;
+    for (const p of result.paragraphs) {
+      const el = copy('[data-template="live-paragraph"]');
+      el.querySelector('span')!.textContent = p.text;
+      for (const n of p.sources) {
+        const cite = copy('[data-template="live-cite"]');
+        cite.textContent = String(n);
+        cite.dataset.source = String(n);
+        cite.setAttribute('aria-label', `Source ${n}: ${result.sources[n - 1].title}`);
+        el.querySelector('.cites')!.append(cite);
+      }
+      note.before(el);
+    }
+    result.sources.forEach((s, i) => {
+      const el = copy('[data-template="live-source"]');
+      el.dataset.panel = String(i + 1);
+      el.querySelector('span')!.textContent = `Source ${i + 1}: `;
+      const link = el.querySelector('a')!;
+      link.textContent = s.title;
+      link.href = s.href;
+      el.querySelector('.source-quote')!.textContent = `“${s.quote}”`;
+      note.before(el);
+    });
+    return answer;
+  }
+
+  let waiting = false;
+
+  // Typed questions go to the live agent. If it is unavailable, use the closest saved answer.
+  async function askLive(text: string) {
+    if (waiting) return;
+    waiting = true;
+    const turn = addTurn(text);
+    const wait = copy('[data-template="waiting"]');
+    turn.append(wait);
+    let result: Live | undefined;
+    try {
+      const res = await fetch('/api/ask', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ question: text }),
+        signal: AbortSignal.timeout(30000),
+      });
+      result = await res.json();
+    } catch {
+      result = undefined;
+    }
+    waiting = false;
+    wait.remove();
+    if (result?.kind === 'answer') return turn.append(live(result));
+    if (result && result.kind !== 'off') return turn.append(fallback(text, result.kind));
+    const match = findAnswer(text);
+    if (!match) return turn.append(fallback(text));
+    const line = turn.querySelector<HTMLElement>('.closest')!;
+    line.querySelector('span')!.textContent = match.question;
+    line.hidden = false;
+    turn.append(copy(`[data-answer="${match.id}"]`));
+  }
+
+  function addTurn(text: string) {
     log.querySelectorAll('.next').forEach((el) => el.remove());
     const turn = copy('[data-template="turn"]');
     turn.querySelector('.q')!.textContent = text;
-    if (closest) {
-      const line = turn.querySelector<HTMLElement>('.closest')!;
-      line.querySelector('span')!.textContent = closest;
-      line.hidden = false;
-    }
-    const answer = copy(id ? `[data-answer="${id}"]` : '[data-template="fallback"]');
-    if (!id) {
-      const mail = answer.querySelector<HTMLAnchorElement>('.mail')!;
-      mail.href += `?subject=${encodeURIComponent('Question from your portfolio')}&body=${encodeURIComponent(text)}`;
-    }
-    turn.append(answer);
     log.hidden = false;
     reset.hidden = false;
     starters.hidden = true;
@@ -139,12 +224,15 @@ const matching = JSON.stringify(data.answers.map(({ id, question, keywords }) =>
     turn.focus({ preventScroll: true });
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
     turn.scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' });
+    return turn;
   }
+
+  const show = (text: string, id: string) => addTurn(text).append(copy(`[data-answer="${id}"]`));
 
   root.addEventListener('click', (event) => {
     const target = event.target as HTMLElement;
     const ask = target.closest<HTMLElement>('[data-ask]');
-    if (ask) return show(ask.textContent!.trim(), ask.dataset.ask);
+    if (ask) return waiting ? undefined : show(ask.textContent!.trim(), ask.dataset.ask!);
 
     const cite = target.closest<HTMLElement>('.cite');
     if (cite) {
@@ -159,10 +247,12 @@ const matching = JSON.stringify(data.answers.map(({ id, question, keywords }) =>
     event.preventDefault();
     const text = input.value.trim();
     if (!text) return input.focus();
+    if (waiting) return;
     input.value = '';
-    const match = findAnswer(text);
-    const exact = match && match.question.toLowerCase().replace(/\W/g, '') === text.toLowerCase().replace(/\W/g, '');
-    show(text, match?.id, exact ? undefined : match?.question);
+    const plain = (s: string) => s.toLowerCase().replace(/\W/g, '');
+    const same = entries.find((e) => plain(e.question) === plain(text));
+    if (same) show(text, same.id);
+    else askLive(text);
   });
 
   reset.addEventListener('click', () => {
@@ -255,7 +345,7 @@ const matching = JSON.stringify(data.answers.map(({ id, question, keywords }) =>
     overflow-wrap: anywhere;
   }
 
-  .closest { color: #5f5b53; font-size: 1rem; }
+  .closest, .note { color: #5f5b53; font-size: 1rem; }
 
   .a {
     display: flex;
