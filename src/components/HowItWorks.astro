@@ -1,0 +1,227 @@
+---
+// A looping picture of the retrieval pipeline. Dot positions are fixed, and the
+// highlighted dots really are the closest ones to the question.
+const steps = [
+  ['Ask', 'A visitor asks a question in plain English.'],
+  ['Embed', 'An embedding model turns the question into numbers that capture its meaning.'],
+  ['Search', 'A vector database compares those numbers with every passage about my work.'],
+  ['Retrieve', 'The passages closest in meaning come back. Nothing else gets used.'],
+  ['Generate', 'A language model writes the answer from those passages only. Together, that’s RAG.'],
+  ['Check', 'Every claim needs a source. Without one, the agent says it can’t find an answer.'],
+];
+
+let seed = 7;
+const rand = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+const clusters = [
+  { x: 118, y: 196, n: 17 },
+  { x: 318, y: 186, n: 15 },
+  { x: 236, y: 272, n: 14 },
+];
+const dots = clusters.flatMap((c) =>
+  Array.from({ length: c.n }, () => {
+    const a = rand() * Math.PI * 2;
+    const r = 10 + rand() * 38;
+    return { x: Math.round(c.x + Math.cos(a) * r * 1.35), y: Math.round(c.y + Math.sin(a) * r * 0.8) };
+  }),
+);
+const q = { x: 146, y: 204 };
+const near = [...dots].sort((a, b) => Math.hypot(a.x - q.x, a.y - q.y) - Math.hypot(b.x - q.x, b.y - q.y)).slice(0, 3);
+const reach = Math.hypot(near[2].x - q.x, near[2].y - q.y) + 9;
+const numbers = ['0.12', '−0.48', '0.91', '0.07', '−0.33', '0.64', '…']; // illustrative
+const passages = ['Pipeline Platform', 'Lead Gen', 'About'];
+---
+
+<figure class="how" id="how" aria-labelledby="how-title">
+  <div class="head">
+    <h2 id="how-title">How it answers</h2>
+    <button type="button" class="toggle" aria-pressed="false">Pause</button>
+  </div>
+
+  <svg viewBox="20 0 400 456" role="img" aria-label="Animated diagram: a question becomes numbers, a vector database finds the closest passages, and a language model answers from them with sources.">
+    <g class="part p1">
+      <rect x="20" y="14" width="400" height="42" rx="21" class="bubble" />
+      <text x="220" y="41" text-anchor="middle" class="t-dark">What did you build for data teams?</text>
+    </g>
+
+    <path class="wire w2" d="M220 60V74" />
+    <g class="part p2">
+      {numbers.map((n, i) => (
+        <text class="num" x={52 + i * 56} y="99" text-anchor="middle" style={`transition-delay:${i * 90}ms`}>{n}</text>
+      ))}
+    </g>
+
+    <rect x="20" y="126" width="400" height="190" class="map" />
+    <text x="34" y="306" class="t-label">Vector database</text>
+    <g class="cloud">
+      {dots.map((d) => <circle cx={d.x} cy={d.y} r="3.2" class:list={['dot', { near: near.includes(d) }]} />)}
+    </g>
+    <circle class="ring" cx={q.x} cy={q.y} r={reach} />
+    {near.map((d, i) => <line class="link" x1={q.x} y1={q.y} x2={d.x} y2={d.y} style={`transition-delay:${500 + i * 180}ms`} />)}
+    <g class="traveller" style={`--x:${q.x}px;--y:${q.y}px`}><circle r="6.5" /></g>
+
+    {passages.map((p, i) => (
+      <g class="part p4" style={`transition-delay:${i * 160}ms`}>
+        <rect x={20 + i * 136} y="332" width="128" height="38" class="card" />
+        <text x={84 + i * 136} y="356" text-anchor="middle" class="t-card">{p}</text>
+      </g>
+    ))}
+
+    <path class="wire w5" d="M220 374V390" />
+    <g class="part p5">
+      <text x="20" y="416" class="t-answer">A self-serve pipeline platform that cut</text>
+    </g>
+    <g class="part p5 late">
+      <text x="20" y="441" class="t-answer">delivery from 2+ sprints to near real time.</text>
+    </g>
+    <g class="part p6">
+      <circle cx="392" cy="426" r="17" class="ok" />
+      <path d="M384 426l6 6l11 -12" class="tick" />
+    </g>
+  </svg>
+
+  <div class="caption" aria-hidden="true">
+    {steps.map(([name, text], i) => (
+      <p data-caption={i + 1}><strong>{i + 1}. {name}</strong> {text}</p>
+    ))}
+  </div>
+  <div class="progress" aria-hidden="true">{steps.map(() => <span></span>)}</div>
+
+  <ol class="sr-only">
+    {steps.map(([name, text]) => <li>{name}: {text}</li>)}
+  </ol>
+  <figcaption>I’m building this now. Today’s answers are saved ones.</figcaption>
+</figure>
+
+<script>
+  const root = document.querySelector<HTMLElement>('#how')!;
+  const toggle = root.querySelector<HTMLButtonElement>('.toggle')!;
+  const last = 6;
+  const hold = [700, 2400, 3200, 3600, 3400, 4000, 4000]; // ms on each step; 0 is the reset between loops
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  let step = 0;
+  let timer = 0;
+  let paused = calm.matches;
+  let visible = false;
+
+  function draw() {
+    for (let i = 1; i <= last; i++) root.classList.toggle(`s${i}`, i <= step);
+    root.dataset.step = String(step);
+  }
+
+  function run() {
+    clearTimeout(timer);
+    root.classList.toggle('still', paused || !visible);
+    if (paused || !visible) return;
+    timer = window.setTimeout(() => {
+      step = step === last ? 0 : step + 1;
+      draw();
+      run();
+    }, hold[step]);
+  }
+
+  function setPaused(value: boolean) {
+    paused = value;
+    toggle.textContent = paused ? 'Play' : 'Pause';
+    run();
+  }
+
+  toggle.addEventListener('click', () => setPaused(!paused));
+  calm.addEventListener('change', () => {
+    if (calm.matches) { step = last; draw(); }
+    setPaused(calm.matches);
+  });
+  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; run(); }).observe(root);
+
+  // With reduced motion on, show the finished picture and let the visitor press Play.
+  step = calm.matches ? last : 1;
+  draw();
+  setPaused(calm.matches);
+</script>
+
+<style>
+  .how {
+    --glow: #f27a45;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 1.25rem 1.25rem 1.1rem;
+  }
+
+  .head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; }
+
+  h2 { font: 400 1.375rem/1.2 var(--font-display); letter-spacing: -0.01em; }
+
+  .toggle {
+    min-width: 4.5rem;
+    min-height: 2.75rem;
+    border: 1px solid #77716a;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--paper);
+    font: 400 0.9375rem var(--font-display);
+    cursor: pointer;
+  }
+
+  .toggle:hover { border-color: var(--paper); }
+  .toggle:focus-visible { outline: 2px solid var(--glow); outline-offset: 2px; }
+
+  svg { display: block; width: 100%; height: auto; }
+
+  text { font-family: var(--font-display); }
+  .t-dark { font-size: 17px; fill: var(--ink); }
+  .t-label { font-size: 14px; fill: #aaa398; }
+  .t-card { font-size: 14px; fill: var(--ink); }
+  .t-answer { font-size: 17px; fill: var(--paper); }
+
+  .bubble { fill: var(--paper); }
+  .map { fill: #242322; }
+  .card { fill: var(--paper-warm); }
+
+  .part { opacity: 0; transform: translateY(-10px); transition: opacity 0.7s ease, transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .s1 .p1, .s2 .p2, .s4 .p4, .s5 .p5, .s6 .p6 { opacity: 1; transform: none; }
+  .s5 .p5.late { transition-delay: 0.7s; }
+
+  .num { font-family: var(--font-mono); font-size: 15px; fill: var(--glow); opacity: 0; transition: opacity 0.6s ease; }
+  .s2 .num { opacity: 1; }
+
+  .wire { stroke: #77716a; stroke-width: 1.5; fill: none; opacity: 0; transition: opacity 0.5s ease; }
+  .s2 .w2, .s5 .w5 { opacity: 1; }
+
+  .dot { fill: #8d877d; transition: fill 0.6s ease 0.8s, r 0.6s ease 0.8s; }
+  .s3 .dot.near { fill: var(--glow); r: 5.5px; }
+  .cloud { animation: drift 9s ease-in-out infinite alternate; }
+  .s3 .cloud, .still .cloud { animation-play-state: paused; }
+
+  .traveller { opacity: 0; transform: translate(220px, 94px); transition: transform 1.1s cubic-bezier(0.5, 0, 0.2, 1), opacity 0.4s ease; }
+  .traveller circle { fill: var(--paper); stroke: var(--glow); stroke-width: 3; }
+  .s3 .traveller { opacity: 1; transform: translate(var(--x), var(--y)); }
+
+  .ring { fill: rgba(242, 122, 69, 0.14); stroke: var(--glow); stroke-width: 1.25; opacity: 0; transform: scale(0.1); transform-box: fill-box; transform-origin: center; transition: transform 1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.9s, opacity 0.4s ease 0.9s; }
+  .s3 .ring { opacity: 1; transform: none; }
+
+  .link { stroke: var(--glow); stroke-width: 1.5; opacity: 0; transition: opacity 0.5s ease; }
+  .s4 .link { opacity: 1; }
+
+  .ok { fill: var(--glow); }
+  .tick { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+
+  .how[data-step='0'] svg > :not(.map):not(.cloud):not(.t-label) { transition-delay: 0s; transition-duration: 0.45s; }
+
+  @keyframes drift { from { transform: translate(-3px, -2px); } to { transform: translate(3px, 2px); } }
+
+  .caption { display: grid; margin-top: 0.75rem; }
+  .caption p { grid-area: 1 / 1; font-size: 1.0625rem; line-height: 1.45; opacity: 0; transition: opacity 0.4s ease; }
+  .caption strong { font-weight: 500; color: var(--glow); }
+  .how[data-step='1'] [data-caption='1'], .how[data-step='2'] [data-caption='2'], .how[data-step='3'] [data-caption='3'],
+  .how[data-step='4'] [data-caption='4'], .how[data-step='5'] [data-caption='5'], .how[data-step='6'] [data-caption='6'] { opacity: 1; }
+
+  .progress { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; margin: 0.9rem 0 0.75rem; }
+  .progress span { height: 3px; background: #45423e; transition: background 0.4s ease; }
+  .s1 .progress span:nth-child(1), .s2 .progress span:nth-child(2), .s3 .progress span:nth-child(3),
+  .s4 .progress span:nth-child(4), .s5 .progress span:nth-child(5), .s6 .progress span:nth-child(6) { background: var(--glow); }
+
+  figcaption { font-size: 0.9375rem; line-height: 1.45; color: #b9b2a6; }
+
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+  @media (prefers-reduced-motion: reduce) { .cloud { animation: none; } }
+</style>

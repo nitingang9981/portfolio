@@ -18,6 +18,13 @@ export async function getStaticPaths() {
 
 const { project } = Astro.props;
 const { Content } = await project.render();
+
+const Diagram = {
+  'pipeline-commissioning-platform': DiagramPipeline,
+  'lead-gen-data-platform': DiagramLeadGen,
+  'ai-sdlc-transformation': DiagramAI,
+  'llm-product-assistant': DiagramLLM,
+}[project.slug as string];
 ---
 
 <BaseLayout title={`${project.data.title} — Nitin Gangasagar`} description={project.data.summary}>
@@ -67,12 +74,11 @@ const { Content } = await project.render();
     )}
 
     <!-- Diagram -->
-    <div class="container diagram-wrap">
-      {project.slug === 'pipeline-commissioning-platform' && <DiagramPipeline />}
-      {project.slug === 'lead-gen-data-platform' && <DiagramLeadGen />}
-      {project.slug === 'ai-sdlc-transformation' && <DiagramAI />}
-      {project.slug === 'llm-product-assistant' && <DiagramLLM />}
-    </div>
+    {Diagram && (
+      <div class="container diagram-wrap">
+        <Diagram />
+      </div>
+    )}
 
     <!-- Body -->
     <div class="container project-body">
@@ -194,7 +200,7 @@ const { Content } = await project.render();
   }
 
   .project-body {
-    padding: var(--space-4) 0;
+    padding: var(--space-4) var(--gutter);
   }
 
   .prose {

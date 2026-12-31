@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
-    "build": "astro build",
+    "check:answers": "node scripts/check-answers.mjs",
+    "build": "npm run check:answers && astro build",
     "preview": "astro preview",
     "astro": "astro"
   },

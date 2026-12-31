@@ -3,6 +3,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import AskNitin from '../components/AskNitin.astro';
+import HowItWorks from '../components/HowItWorks.astro';
 import { getCollection } from 'astro:content';
 
 const allProjects = await getCollection('projects');
@@ -16,61 +18,37 @@ const featured = allProjects
 
   <!-- HERO -->
   <section class="hero">
-    <div class="container">
-      <p class="eyebrow reveal" style="animation-delay: 0.1s">
-        ◐ Senior Technical PM · Data Platforms · AI
-      </p>
-
-      <h1 class="display reveal" style="animation-delay: 0.25s">
-        Building<br />
-        products that<br />
-        <em>move the needle.</em>
-      </h1>
-
-      <div class="hero-foot reveal" style="animation-delay: 0.5s">
-        <p class="intro">
-          10+ years shipping data platforms, enterprise APIs, and AI-native
-          products on AWS and Snowflake. Currently at&nbsp;Pennymac,
-          based in&nbsp;Los Angeles.
+    <div class="container hero-grid">
+      <div class="hero-main">
+        <p class="eyebrow reveal" style="animation-delay: 0.1s">
+          ◐ Senior Technical PM · Data Platforms · AI
         </p>
-        <div class="hero-actions">
-          <a href="/work" class="btn-primary">
-            <span>See case studies</span>
-            <span class="arrow">→</span>
-          </a>
+
+        <h1 class="display reveal" style="animation-delay: 0.25s">
+          Ask my agent about <em>my&nbsp;work.</em>
+        </h1>
+
+        <p class="intro reveal" style="animation-delay: 0.4s">
+          Grounded in my real projects. Every answer shows its source.
+        </p>
+
+        <div class="reveal" style="animation-delay: 0.5s">
+          <AskNitin />
         </div>
       </div>
-    </div>
 
-    <!-- Decorative ornament -->
-    <div class="ornament" aria-hidden="true">
-      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="100" cy="100" r="98" fill="none" stroke="currentColor" stroke-width="0.5" />
-        <circle cx="100" cy="100" r="70" fill="none" stroke="currentColor" stroke-width="0.5" />
-        <circle cx="100" cy="100" r="40" fill="none" stroke="currentColor" stroke-width="0.5" />
-        <line x1="100" y1="2" x2="100" y2="198" stroke="currentColor" stroke-width="0.3" />
-        <line x1="2" y1="100" x2="198" y2="100" stroke="currentColor" stroke-width="0.3" />
-      </svg>
+      <div class="hero-side reveal" style="animation-delay: 0.65s">
+        <HowItWorks />
+      </div>
     </div>
   </section>
 
-  <!-- MARQUEE -->
-  <section class="marquee-section">
-    <div class="marquee">
-      <div class="marquee-track">
-        <span>Data Platforms</span><span>◆</span>
-        <span>Enterprise APIs</span><span>◆</span>
-        <span>AI Strategy</span><span>◆</span>
-        <span>Snowflake</span><span>◆</span>
-        <span>AWS</span><span>◆</span>
-        <span>Product Roadmaps</span><span>◆</span>
-        <span>Data Platforms</span><span>◆</span>
-        <span>Enterprise APIs</span><span>◆</span>
-        <span>AI Strategy</span><span>◆</span>
-        <span>Snowflake</span><span>◆</span>
-        <span>AWS</span><span>◆</span>
-        <span>Product Roadmaps</span><span>◆</span>
-      </div>
+  <!-- RESULTS -->
+  <section class="results" aria-label="Results">
+    <div class="container results-grid">
+      <p><strong>Top 5</strong> AI Adopter at Pennymac, recognized by the CIO</p>
+      <p><strong>$2M+</strong> incremental revenue from lead generation data products</p>
+      <p><strong>40+ hours</strong> a week freed by the Product Assistant prototype</p>
     </div>
   </section>
 
@@ -136,117 +114,58 @@ const featured = allProjects
   /* HERO */
   .hero {
     position: relative;
-    padding: var(--space-6) 0 var(--space-5);
-    min-height: 85vh;
-    display: flex;
-    align-items: center;
+    padding: clamp(2.5rem, 6vw, 5rem) 0 clamp(3rem, 6vw, 5rem);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 27rem);
+    gap: clamp(2rem, 4vw, 4rem);
+    align-items: start;
+  }
+
+  .hero-side {
+    position: sticky;
+    top: 5.5rem;
   }
 
   .hero .eyebrow {
-    margin-bottom: var(--space-4);
+    margin-bottom: var(--space-3);
   }
 
   .hero h1 {
-    margin-bottom: var(--space-5);
-  }
-
-  .hero-foot {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--space-4);
-    align-items: end;
-    max-width: 90%;
+    max-width: 12ch;
+    font-size: clamp(2.9rem, 6vw, 5.75rem);
+    line-height: 1;
+    margin-bottom: var(--space-3);
   }
 
   .intro {
-    font-size: clamp(1.05rem, 1.4vw, 1.25rem);
-    line-height: 1.55;
+    font-size: 1.25rem;
+    line-height: 1.5;
     color: var(--ink-soft);
-    max-width: 38ch;
+    margin-bottom: 1.75rem;
   }
 
-  .btn-primary {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.8rem;
-    padding: var(--space-2) var(--space-3);
+  /* RESULTS */
+  .results {
     background: var(--ink);
+    color: #d9d3c5;
+    padding: 2.25rem 0;
+  }
+
+  .results-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.75rem var(--space-4);
+  }
+
+  .results strong {
+    display: block;
+    font-weight: 400;
+    font-size: 2.375rem;
+    line-height: 1.2;
     color: var(--paper);
-    font-family: var(--font-mono);
-    font-size: 0.8rem;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    border-radius: 999px;
-    transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
-
-  .btn-primary:hover {
-    background: var(--accent);
-    color: var(--paper);
-    transform: translateX(4px);
-  }
-
-  .btn-primary .arrow {
-    transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
-
-  .btn-primary:hover .arrow {
-    transform: translateX(4px);
-  }
-
-  .ornament {
-    position: absolute;
-    top: 10%;
-    right: -3%;
-    width: 280px;
-    height: 280px;
-    color: var(--accent);
-    opacity: 0.35;
-    animation: rotate 60s linear infinite;
-    pointer-events: none;
-  }
-
-  @keyframes rotate {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
-  }
-
-  /* MARQUEE */
-  .marquee-section {
-    border-top: 1px solid var(--rule);
-    border-bottom: 1px solid var(--rule);
-    padding: var(--space-2) 0;
-    overflow: hidden;
-    background: var(--paper-warm);
-  }
-
-  .marquee {
-    overflow: hidden;
-    white-space: nowrap;
-  }
-
-  .marquee-track {
-    display: inline-flex;
-    gap: var(--space-3);
-    animation: scroll 40s linear infinite;
-    font-family: var(--font-display);
-    font-style: italic;
-    font-size: clamp(1.5rem, 3vw, 2.5rem);
-    font-weight: 300;
-    color: var(--ink);
-  }
-
-  .marquee-track span:nth-child(even) {
-    color: var(--accent);
-    font-style: normal;
-    font-size: 0.7em;
-    display: inline-flex;
-    align-items: center;
-  }
-
-  @keyframes scroll {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
   }
 
   /* FEATURED */
@@ -335,17 +254,20 @@ const featured = allProjects
   }
 
   /* RESPONSIVE */
-  @media (max-width: 900px) {
-    .hero-foot {
+  @media (max-width: 1080px) {
+    .hero-grid {
       grid-template-columns: 1fr;
-      max-width: 100%;
     }
 
-    .ornament {
-      width: 180px;
-      height: 180px;
-      top: 5%;
-      right: -10%;
+    .hero-side {
+      position: static;
+      max-width: 34rem;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .results-grid {
+      grid-template-columns: 1fr;
     }
 
     .work-grid {
