@@ -20,12 +20,12 @@ const answers = data.answers.map((a) => {
 const matching = JSON.stringify(data.answers.map(({ id, question, keywords }) => ({ id, question, keywords })));
 ---
 
-<section class="ask" id="ask" aria-label="Ask about Nitin's work" data-matching={matching}>
+<section class="ask" id="ask" aria-label="Ask about my work" data-matching={matching}>
   <div class="panel">
     <div class="log" role="log" hidden></div>
     <form class="composer" novalidate>
       <label class="sr-only" for="ask-input">Your question</label>
-      <input id="ask-input" type="text" name="q" maxlength="300" placeholder="Ask about Nitin’s work" autocomplete="off" />
+      <input id="ask-input" type="text" name="q" maxlength="300" placeholder="Ask about my work" autocomplete="off" />
       <button type="submit">Ask</button>
     </form>
   </div>
@@ -35,7 +35,7 @@ const matching = JSON.stringify(data.answers.map(({ id, question, keywords }) =>
   </div>
 
   <div class="foot">
-    <p>An agent, not Nitin himself. For now it gives saved answers, each with its source.</p>
+    <p>This is an agent, not me live. For now it gives answers I’ve saved, each with its source.</p>
     <button type="button" class="reset" hidden>Start over</button>
   </div>
   <noscript><p class="foot">The chat needs JavaScript. You can still read the case studies below.</p></noscript>
@@ -49,7 +49,7 @@ const matching = JSON.stringify(data.answers.map(({ id, question, keywords }) =>
 
   <template data-template="fallback">
     <div class="a">
-      <p>I don’t have a saved answer for that, so I won’t guess. You can <a class="mail" href="mailto:nitin.gangasagar@gmail.com">email Nitin your question</a>.</p>
+      <p>I don’t have a saved answer for that, so I won’t guess. You can <a class="mail" href="mailto:nitin.gangasagar@gmail.com">email me your question</a>.</p>
       <div class="chips next">
         <button type="button" class="chip small" data-ask="shipped">{question('shipped')}</button>
         <button type="button" class="chip small" data-ask="case">{question('case')}</button>

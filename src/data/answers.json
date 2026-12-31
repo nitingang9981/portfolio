@@ -1,109 +1,399 @@
 {
-  "starters": ["shipped", "fit", "built", "case"],
+  "starters": [
+    "shipped",
+    "fit",
+    "built",
+    "case"
+  ],
   "answers": [
     {
       "id": "shipped",
-      "question": "What has he shipped in AI?",
-      "keywords": ["ai", "shipped", "ship", "cursor", "devin", "genai", "velocity"],
-      "next": ["assistant", "case"],
+      "question": "What have you shipped in AI?",
+      "keywords": [
+        "ai",
+        "shipped",
+        "ship",
+        "cursor",
+        "devin",
+        "genai",
+        "velocity"
+      ],
+      "next": [
+        "assistant",
+        "case"
+      ],
       "paragraphs": [
-        { "text": "Nitin led the rollout of AI coding tools to Pennymac’s engineering teams. He piloted Cursor and Devin with two squads, then made the business case for going company-wide.", "sources": ["sdlc-approach"] },
-        { "text": "Sprint velocity doubled once the tools were in use.", "sources": ["sdlc-velocity"] },
-        { "text": "He also built a prototype Product Assistant on a large language model and piloted it with three teams. It freed more than 40 hours a week across those teams.", "sources": ["assistant-approach", "assistant-hours"] }
+        {
+          "text": "I led the rollout of AI coding tools to Pennymac’s engineering teams. I piloted Cursor and Devin with two squads, then made the business case for going company-wide.",
+          "sources": [
+            "sdlc-approach"
+          ]
+        },
+        {
+          "text": "Sprint velocity doubled once the tools were in use.",
+          "sources": [
+            "sdlc-velocity"
+          ]
+        },
+        {
+          "text": "I also built a prototype Product Assistant on a large language model and piloted it with three teams. It freed more than 40 hours a week across those teams.",
+          "sources": [
+            "assistant-approach",
+            "assistant-hours"
+          ]
+        }
       ]
     },
     {
       "id": "fit",
-      "question": "Is he a fit for my role?",
-      "keywords": ["fit", "role", "hire", "match", "candidate", "position"],
-      "next": ["stack", "move"],
+      "question": "Are you a fit for my role?",
+      "keywords": [
+        "fit",
+        "role",
+        "hire",
+        "match",
+        "candidate",
+        "position"
+      ],
+      "next": [
+        "stack",
+        "move"
+      ],
       "paragraphs": [
-        { "text": "He’s a strong match for senior product roles in data platforms, enterprise APIs or AI products. He has more than 10 years in that work.", "sources": ["about-summary"] },
-        { "text": "He works with Snowflake, AWS, SQL and Python, so he can go deep with engineers.", "sources": ["about-stack"] },
-        { "text": "For your specific role, email him the job description using the address at the bottom of this page.", "sources": [] }
+        {
+          "text": "I’m a strong match for senior product roles in data platforms, enterprise APIs or AI products. I have more than 10 years in that work.",
+          "sources": [
+            "about-summary"
+          ]
+        },
+        {
+          "text": "I work with Snowflake, AWS, SQL and Python, so I can go deep with engineers.",
+          "sources": [
+            "about-stack"
+          ]
+        },
+        {
+          "text": "For your specific role, email me the job description using the address at the bottom of this page.",
+          "sources": []
+        }
       ]
     },
     {
       "id": "built",
-      "question": "How did he build this agent?",
-      "keywords": ["agent", "chatbot", "chat", "bot", "built", "build"],
-      "next": ["shipped", "case"],
+      "question": "How did you build this agent?",
+      "keywords": [
+        "agent",
+        "chatbot",
+        "chat",
+        "bot",
+        "built",
+        "build"
+      ],
+      "next": [
+        "shipped",
+        "case"
+      ],
       "paragraphs": [
-        { "text": "He started with a requirements document and a clickable mock, then split the build into small steps that could each go live.", "sources": ["built-approach"] },
-        { "text": "This first version uses answers written in advance, so it can’t make anything up. Live AI answers come next, behind safety checks and a spending cap.", "sources": ["built-now"] }
+        {
+          "text": "I started with a requirements document and a clickable mock, then split the build into small steps that could each go live.",
+          "sources": [
+            "built-approach"
+          ]
+        },
+        {
+          "text": "This first version uses answers I approved in advance, so it can’t make anything up. Live AI answers come next, behind safety checks and a spending cap.",
+          "sources": [
+            "built-now"
+          ]
+        }
       ]
     },
     {
       "id": "case",
       "question": "Walk me through a case study",
-      "keywords": ["case", "study", "pipeline", "pipelines", "platform", "walk", "self-serve"],
-      "next": ["results", "shipped"],
+      "keywords": [
+        "case",
+        "study",
+        "pipeline",
+        "pipelines",
+        "platform",
+        "walk",
+        "self-serve"
+      ],
+      "next": [
+        "results",
+        "shipped"
+      ],
       "paragraphs": [
-        { "text": "Take the self-serve pipeline platform. Teams at Pennymac waited more than two sprints for a new data pipeline, because every request queued behind engineering.", "sources": ["pipeline-problem"] },
-        { "text": "Nitin owned the strategy and roadmap for a platform that let teams launch pipelines themselves. He pushed for one standard connector interface, safe defaults and monitoring from day one.", "sources": ["pipeline-approach"] },
-        { "text": "Delivery dropped to near real time, and teams no longer needed to open a ticket.", "sources": ["pipeline-outcome", "pipeline-tickets"] }
+        {
+          "text": "Take the self-serve pipeline platform. Teams at Pennymac waited more than two sprints for a new data pipeline, because every request queued behind engineering.",
+          "sources": [
+            "pipeline-problem"
+          ]
+        },
+        {
+          "text": "I owned the strategy and roadmap for a platform that let teams launch pipelines themselves. I pushed for one standard connector interface, safe defaults and monitoring from day one.",
+          "sources": [
+            "pipeline-approach"
+          ]
+        },
+        {
+          "text": "Delivery dropped to near real time, and teams no longer needed to open a ticket.",
+          "sources": [
+            "pipeline-outcome",
+            "pipeline-tickets"
+          ]
+        }
       ]
     },
     {
       "id": "assistant",
       "question": "What was the Product Assistant?",
-      "keywords": ["assistant", "llm", "prototype"],
-      "next": ["shipped", "fit"],
+      "keywords": [
+        "assistant",
+        "llm",
+        "prototype"
+      ],
+      "next": [
+        "shipped",
+        "fit"
+      ],
       "paragraphs": [
-        { "text": "It was a prototype web app for product managers, product owners and analysts at Pennymac. They spent hours each week on repeat work such as status updates and data requests.", "sources": ["assistant-problem"] },
-        { "text": "Nitin audited those tasks and built the first version around the top five. He wrote the product spec and ran the pilot with three teams.", "sources": ["assistant-scope", "assistant-approach"] },
-        { "text": "The pilot gave back more than 40 hours a week across the teams.", "sources": ["assistant-hours"] }
+        {
+          "text": "It was a prototype web app for product managers, product owners and analysts at Pennymac. They spent hours each week on repeat work such as status updates and data requests.",
+          "sources": [
+            "assistant-problem"
+          ]
+        },
+        {
+          "text": "I audited those tasks and built the first version around the top five. I wrote the product spec and ran the pilot with three teams.",
+          "sources": [
+            "assistant-scope",
+            "assistant-approach"
+          ]
+        },
+        {
+          "text": "The pilot gave back more than 40 hours a week across the teams.",
+          "sources": [
+            "assistant-hours"
+          ]
+        }
       ]
     },
     {
       "id": "results",
-      "question": "What business results has he driven?",
-      "keywords": ["results", "revenue", "impact", "metrics", "conversion", "leads", "business", "outcomes"],
-      "next": ["case", "fit"],
+      "question": "What business results have you driven?",
+      "keywords": [
+        "results",
+        "revenue",
+        "impact",
+        "metrics",
+        "conversion",
+        "leads",
+        "business",
+        "outcomes"
+      ],
+      "next": [
+        "case",
+        "fit"
+      ],
       "paragraphs": [
-        { "text": "On Pennymac’s lead generation data platform, his roadmap drove more than $2 million in incremental revenue.", "sources": ["leadgen-revenue"] },
-        { "text": "Lead conversion rose 13% quarter over quarter.", "sources": ["leadgen-conversion"] }
+        {
+          "text": "On Pennymac’s lead generation data platform, my roadmap drove more than $2 million in incremental revenue.",
+          "sources": [
+            "leadgen-revenue"
+          ]
+        },
+        {
+          "text": "Lead conversion rose 13% quarter over quarter.",
+          "sources": [
+            "leadgen-conversion"
+          ]
+        }
       ]
     },
     {
       "id": "stack",
-      "question": "What is his technical background?",
-      "keywords": ["technical", "stack", "snowflake", "aws", "python", "sql", "skills", "education", "degree", "school", "university", "college", "studied", "background", "engineer"],
-      "next": ["case", "shipped"],
+      "question": "What’s your technical background?",
+      "keywords": [
+        "technical",
+        "stack",
+        "snowflake",
+        "aws",
+        "python",
+        "sql",
+        "skills",
+        "education",
+        "degree",
+        "school",
+        "university",
+        "college",
+        "studied",
+        "background",
+        "engineer"
+      ],
+      "next": [
+        "case",
+        "shipped"
+      ],
       "paragraphs": [
-        { "text": "He works with Snowflake, AWS, SQL and Python.", "sources": ["about-stack"] },
-        { "text": "He has a master’s in Information Technology and Management from UT Dallas and a bachelor’s in Electrical Engineering from COEP in Pune.", "sources": ["about-ms", "about-btech"] }
+        {
+          "text": "I work with Snowflake, AWS, SQL and Python.",
+          "sources": [
+            "about-stack"
+          ]
+        },
+        {
+          "text": "I have a master’s in Information Technology and Management from UT Dallas and a bachelor’s in Electrical Engineering from COEP in Pune.",
+          "sources": [
+            "about-ms",
+            "about-btech"
+          ]
+        }
       ]
     },
     {
       "id": "move",
-      "question": "Is he open to relocating?",
-      "keywords": ["relocate", "relocating", "relocation", "move", "based", "location", "located", "live", "lives"],
-      "next": ["fit", "results"],
+      "question": "Are you open to relocating?",
+      "keywords": [
+        "relocate",
+        "relocating",
+        "relocation",
+        "move",
+        "based",
+        "location",
+        "located",
+        "live",
+        "lives"
+      ],
+      "next": [
+        "fit",
+        "results"
+      ],
       "paragraphs": [
-        { "text": "Yes. He’s based in Los Angeles and open to relocation.", "sources": ["footer-location"] }
+        {
+          "text": "Yes. I’m based in Los Angeles and open to relocation.",
+          "sources": [
+            "footer-location"
+          ]
+        }
       ]
     }
   ],
   "sources": {
-    "sdlc-approach": { "title": "AI-Native SDLC Transformation", "href": "/work/ai-sdlc-transformation", "file": "src/content/projects/ai-sdlc-transformation.md", "quote": "I evaluated Cursor and Devin, ran pilots with two engineering squads, measured velocity impact, and built the business case for company-wide rollout." },
-    "sdlc-velocity": { "title": "AI-Native SDLC Transformation", "href": "/work/ai-sdlc-transformation", "file": "src/content/projects/ai-sdlc-transformation.md", "quote": "Doubled sprint velocity across engineering teams after Cursor and Devin integration" },
-    "assistant-problem": { "title": "LLM Product Assistant", "href": "/work/llm-product-assistant", "file": "src/content/projects/llm-product-assistant.md", "quote": "Product managers, product owners, and analysts at Pennymac spent significant time every week on repeatable, low-leverage work: drafting status updates, summarizing sprint outcomes, parsing data requests, and answering recurring questions about roadmap state." },
-    "assistant-scope": { "title": "LLM Product Assistant", "href": "/work/llm-product-assistant", "file": "src/content/projects/llm-product-assistant.md", "quote": "I scoped an MVP around the top five automation candidates." },
-    "assistant-approach": { "title": "LLM Product Assistant", "href": "/work/llm-product-assistant", "file": "src/content/projects/llm-product-assistant.md", "quote": "I owned the product spec, ran the pilot with three teams, and iterated on the prompt architecture based on output quality feedback." },
-    "assistant-hours": { "title": "LLM Product Assistant", "href": "/work/llm-product-assistant", "file": "src/content/projects/llm-product-assistant.md", "quote": "40+ hours per week of cross-team capacity recovered" },
-    "pipeline-problem": { "title": "Self-Serve Pipeline Platform", "href": "/work/pipeline-commissioning-platform", "file": "src/content/projects/pipeline-commissioning-platform.md", "quote": "Every request went through a queue. Delivery took 2+ sprints, and engineering was the bottleneck for work that shouldn’t have required them." },
-    "pipeline-approach": { "title": "Self-Serve Pipeline Platform", "href": "/work/pipeline-commissioning-platform", "file": "src/content/projects/pipeline-commissioning-platform.md", "quote": "standardized connector interface regardless of source type, opinionated defaults to reduce configuration errors, and an observability layer built in from day one rather than bolted on later." },
-    "pipeline-outcome": { "title": "Self-Serve Pipeline Platform", "href": "/work/pipeline-commissioning-platform", "file": "src/content/projects/pipeline-commissioning-platform.md", "quote": "Pipeline delivery time dropped from 2+ sprints to near real-time" },
-    "pipeline-tickets": { "title": "Self-Serve Pipeline Platform", "href": "/work/pipeline-commissioning-platform", "file": "src/content/projects/pipeline-commissioning-platform.md", "quote": "internal teams self-serve without opening a ticket" },
-    "leadgen-revenue": { "title": "Lead Gen Data Platform", "href": "/work/lead-gen-data-platform", "file": "src/content/projects/lead-gen-data-platform.md", "quote": "$2M+ incremental revenue driven through targeted data product initiatives" },
-    "leadgen-conversion": { "title": "Lead Gen Data Platform", "href": "/work/lead-gen-data-platform", "file": "src/content/projects/lead-gen-data-platform.md", "quote": "13% lift in lead conversion QoQ through OKR-aligned roadmap execution" },
-    "about-summary": { "title": "About", "href": "/about", "file": "src/pages/about.astro", "quote": "Senior Technical Product Manager with 10+ years building data platforms, enterprise APIs, and AI-native products on AWS and Snowflake." },
-    "about-stack": { "title": "About", "href": "/about", "file": "src/pages/about.astro", "quote": "Snowflake · AWS · SQL · Python" },
-    "about-ms": { "title": "About", "href": "/about", "file": "src/pages/about.astro", "quote": "M.S. Information Technology & Management — UT Dallas" },
-    "about-btech": { "title": "About", "href": "/about", "file": "src/pages/about.astro", "quote": "B.Tech Electrical Engineering — COEP, Pune" },
-    "footer-location": { "title": "Contact", "href": "/contact", "file": "src/components/Footer.astro", "quote": "Los Angeles, CA · Open to relocation" },
-    "built-approach": { "title": "How I built Ask Nitin", "href": "/work/how-i-built-ask-nitin", "file": "src/content/projects/how-i-built-ask-nitin.md", "quote": "I started with a requirements document and a clickable mock, then split the build into small steps that can each go live." },
-    "built-now": { "title": "How I built Ask Nitin", "href": "/work/how-i-built-ask-nitin", "file": "src/content/projects/how-i-built-ask-nitin.md", "quote": "Every answer in this version was written in advance and links to the page it came from." }
+    "sdlc-approach": {
+      "title": "AI-Native SDLC Transformation",
+      "href": "/work/ai-sdlc-transformation",
+      "file": "src/content/projects/ai-sdlc-transformation.md",
+      "quote": "I evaluated Cursor and Devin, ran pilots with two engineering squads, measured velocity impact, and built the business case for company-wide rollout."
+    },
+    "sdlc-velocity": {
+      "title": "AI-Native SDLC Transformation",
+      "href": "/work/ai-sdlc-transformation",
+      "file": "src/content/projects/ai-sdlc-transformation.md",
+      "quote": "Doubled sprint velocity across engineering teams after Cursor and Devin integration"
+    },
+    "assistant-problem": {
+      "title": "LLM Product Assistant",
+      "href": "/work/llm-product-assistant",
+      "file": "src/content/projects/llm-product-assistant.md",
+      "quote": "Product managers, product owners, and analysts at Pennymac spent significant time every week on repeatable, low-leverage work: drafting status updates, summarizing sprint outcomes, parsing data requests, and answering recurring questions about roadmap state."
+    },
+    "assistant-scope": {
+      "title": "LLM Product Assistant",
+      "href": "/work/llm-product-assistant",
+      "file": "src/content/projects/llm-product-assistant.md",
+      "quote": "I scoped an MVP around the top five automation candidates."
+    },
+    "assistant-approach": {
+      "title": "LLM Product Assistant",
+      "href": "/work/llm-product-assistant",
+      "file": "src/content/projects/llm-product-assistant.md",
+      "quote": "I owned the product spec, ran the pilot with three teams, and iterated on the prompt architecture based on output quality feedback."
+    },
+    "assistant-hours": {
+      "title": "LLM Product Assistant",
+      "href": "/work/llm-product-assistant",
+      "file": "src/content/projects/llm-product-assistant.md",
+      "quote": "40+ hours per week of cross-team capacity recovered"
+    },
+    "pipeline-problem": {
+      "title": "Self-Serve Pipeline Platform",
+      "href": "/work/pipeline-commissioning-platform",
+      "file": "src/content/projects/pipeline-commissioning-platform.md",
+      "quote": "Every request went through a queue. Delivery took 2+ sprints, and engineering was the bottleneck for work that shouldn’t have required them."
+    },
+    "pipeline-approach": {
+      "title": "Self-Serve Pipeline Platform",
+      "href": "/work/pipeline-commissioning-platform",
+      "file": "src/content/projects/pipeline-commissioning-platform.md",
+      "quote": "standardized connector interface regardless of source type, opinionated defaults to reduce configuration errors, and an observability layer built in from day one rather than bolted on later."
+    },
+    "pipeline-outcome": {
+      "title": "Self-Serve Pipeline Platform",
+      "href": "/work/pipeline-commissioning-platform",
+      "file": "src/content/projects/pipeline-commissioning-platform.md",
+      "quote": "Pipeline delivery time dropped from 2+ sprints to near real-time"
+    },
+    "pipeline-tickets": {
+      "title": "Self-Serve Pipeline Platform",
+      "href": "/work/pipeline-commissioning-platform",
+      "file": "src/content/projects/pipeline-commissioning-platform.md",
+      "quote": "internal teams self-serve without opening a ticket"
+    },
+    "leadgen-revenue": {
+      "title": "Lead Gen Data Platform",
+      "href": "/work/lead-gen-data-platform",
+      "file": "src/content/projects/lead-gen-data-platform.md",
+      "quote": "$2M+ incremental revenue driven through targeted data product initiatives"
+    },
+    "leadgen-conversion": {
+      "title": "Lead Gen Data Platform",
+      "href": "/work/lead-gen-data-platform",
+      "file": "src/content/projects/lead-gen-data-platform.md",
+      "quote": "13% lift in lead conversion QoQ through OKR-aligned roadmap execution"
+    },
+    "about-summary": {
+      "title": "About",
+      "href": "/about",
+      "file": "src/pages/about.astro",
+      "quote": "Senior Technical Product Manager with 10+ years building data platforms, enterprise APIs, and AI-native products on AWS and Snowflake."
+    },
+    "about-stack": {
+      "title": "About",
+      "href": "/about",
+      "file": "src/pages/about.astro",
+      "quote": "Snowflake · AWS · SQL · Python"
+    },
+    "about-ms": {
+      "title": "About",
+      "href": "/about",
+      "file": "src/pages/about.astro",
+      "quote": "M.S. Information Technology & Management — UT Dallas"
+    },
+    "about-btech": {
+      "title": "About",
+      "href": "/about",
+      "file": "src/pages/about.astro",
+      "quote": "B.Tech Electrical Engineering — COEP, Pune"
+    },
+    "footer-location": {
+      "title": "Contact",
+      "href": "/contact",
+      "file": "src/components/Footer.astro",
+      "quote": "Los Angeles, CA · Open to relocation"
+    },
+    "built-approach": {
+      "title": "How I built Ask Nitin",
+      "href": "/work/how-i-built-ask-nitin",
+      "file": "src/content/projects/how-i-built-ask-nitin.md",
+      "quote": "I started with a requirements document and a clickable mock, then split the build into small steps that can each go live."
+    },
+    "built-now": {
+      "title": "How I built Ask Nitin",
+      "href": "/work/how-i-built-ask-nitin",
+      "file": "src/content/projects/how-i-built-ask-nitin.md",
+      "quote": "Every answer in this version was written in advance and links to the page it came from."
+    }
   }
 }
