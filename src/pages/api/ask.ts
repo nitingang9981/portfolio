@@ -2,12 +2,15 @@ import type { APIRoute } from 'astro';
 import { createHmac } from 'node:crypto';
 import passages from '../../data/passages.json';
 import { isPrivate, isTrick, plain, problem, type Paragraph, type Passage } from '../../lib/check';
+import { visitorKey } from '../../lib/visitor';
 
 export const prerender = false;
 
 const MODEL = 'openai/gpt-oss-120b';
 const PER_VISITOR = 15; // typed questions a day
 const TOTAL = 60; // for everyone, kept under Groq's free daily allowance
+const BUDGET = 25_000; // ms for the whole request, under Vercel's 30 s limit and the browser's 30 s wait
+const DRAFT = 9_000; // ms for one Groq draft
 const byId = new Map((passages as Passage[]).map((p) => [p.id, p]));
 
 const reply = (body: object, status = 200) =>
@@ -43,6 +46,8 @@ const SCHEMA = {
 };
 
 export const POST: APIRoute = async ({ request, clientAddress }) => {
+  const deadline = Date.now() + BUDGET;
+  const left = () => deadline - Date.now();
   const env = process.env;
   const url = env.SUPABASE_URL;
   const key = env.SUPABASE_SERVICE_ROLE_KEY;
@@ -66,7 +71,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
       method: 'POST',
       headers: { apikey: key, authorization: `Bearer ${key}`, 'content-type': 'application/json' },
       body: JSON.stringify(body),
-      signal: AbortSignal.timeout(8000),
+      signal: AbortSignal.timeout(Math.max(1, Math.min(8000, left()))),
     });
     if (!res.ok) throw new Error(`supabase ${path} ${res.status}`);
     return res.json();
@@ -76,7 +81,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
     // Previews need a Vercel login, so tests there don't use up visitors' questions.
     if (env.VERCEL_ENV !== 'preview') {
       const day = new Date().toISOString().slice(0, 10);
-      const visitor = createHmac('sha256', key).update(`${day}|${clientAddress}`).digest('hex').slice(0, 32);
+      const visitor = createHmac('sha256', key).update(`${day}|${visitorKey(clientAddress)}`).digest('hex').slice(0, 32);
       const turn = await supabase('/rest/v1/rpc/take_turn', { p_visitor: visitor, p_per_visitor: PER_VISITOR, p_total: TOTAL });
       if (turn !== 'ok') return reply({ kind: 'limit' });
     }
@@ -96,6 +101,8 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
     let out: { answered: boolean; paragraphs: Paragraph[] } | undefined;
     // One second chance when the draft doesn't match the passages it cites.
     for (let attempt = 1; ; attempt++) {
+      // Only start a draft that can finish in time; otherwise the browser falls back to a saved answer.
+      if (left() < DRAFT) return reply({ kind: attempt === 1 ? 'off' : 'decline' });
       const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
         method: 'POST',
         headers: { authorization: `Bearer ${env.GROQ_API_KEY}`, 'content-type': 'application/json' },
@@ -107,9 +114,9 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
           response_format: { type: 'json_schema', json_schema: { name: 'answer', strict: true, schema: SCHEMA } },
           messages,
         }),
-        signal: AbortSignal.timeout(9000),
+        signal: AbortSignal.timeout(DRAFT),
       });
-      if (res.status === 429) return reply({ kind: attempt === 1 ? 'busy' : 'decline' });
+      if (res.status === 429) return reply({ kind: 'busy' });
       if (!res.ok) throw new Error(`groq ${res.status} ${(await res.text()).slice(0, 200)}`);
 
       const content: string = (await res.json()).choices[0].message.content;
