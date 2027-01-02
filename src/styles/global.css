@@ -8,17 +8,25 @@
   /* Color palette — warm paper white, deep ink, single accent */
   --ink: #1a1a1a;
   --ink-soft: #4a4a4a;
-  --ink-faint: #8a8a8a;
+  --ink-faint: #5f5b53; /* 5.9:1 on paper, 5.4:1 on paper-warm */
   --paper: #f4f1ea;
   --paper-warm: #ebe6db;
   --accent: #c2410c; /* burnt sienna */
+  --accent-dark: #a8380a; /* small accent text and links on paper-warm */
   --rule: rgba(26, 26, 26, 0.12);
 
   /* Typography */
   --font-display: 'Fraunces', 'Times New Roman', serif;
   --font-mono: 'JetBrains Mono', monospace;
 
-  /* Spacing scale */
+  /* Type scale: these five sizes only */
+  --text-sm: 0.875rem;
+  --text-base: 1.125rem;
+  --text-lg: 1.5rem;
+  --text-xl: 2.5rem;
+  --text-display: 3rem;
+
+  /* Spacing scale: multiples of 8px, 4px where needed */
   --space-1: 0.5rem;
   --space-2: 1rem;
   --space-3: 1.5rem;
@@ -50,8 +58,12 @@ body {
   font-family: var(--font-display);
   font-weight: 400;
   line-height: 1.5;
-  font-size: 1.0625rem;
+  font-size: var(--text-base);
   overflow-x: hidden;
+}
+
+@media (min-width: 900px) {
+  :root { --text-display: 5rem; }
 }
 
 /* Paper grain texture overlay */
@@ -87,8 +99,8 @@ img {
 .display {
   font-family: var(--font-display);
   font-weight: 300;
-  font-size: clamp(3rem, 11vw, 10rem);
-  line-height: 0.92;
+  font-size: var(--text-display);
+  line-height: 1;
   letter-spacing: -0.04em;
   font-variation-settings: 'opsz' 144, 'SOFT' 50;
 }
@@ -102,10 +114,10 @@ img {
 /* Eyebrow / label text */
 .eyebrow {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: var(--text-sm);
   font-weight: 500;
   text-transform: uppercase;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.1em;
   color: var(--ink-faint);
 }
 

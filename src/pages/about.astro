@@ -37,18 +37,18 @@ import Footer from '../components/Footer.astro';
         <div class="section">
           <h2>Experience</h2>
           <ul class="list">
-            <li>Senior Technical PM — Pennymac <span style="color: var(--ink-faint); font-size: 0.9rem;">2023 – Present</span></li>
-            <li>Technical PM — Pennymac <span style="color: var(--ink-faint); font-size: 0.9rem;">2023</span></li>
-            <li>Data Product Manager — Pennymac <span style="color: var(--ink-faint); font-size: 0.9rem;">2019 – 2022</span></li>
-            <li>Product Analyst, ML & Data — G2, Chicago <span style="color: var(--ink-faint); font-size: 0.9rem;">2018 – 2019</span></li>
-            <li>Sr. Product Analyst — Cognizant, Pune <span style="color: var(--ink-faint); font-size: 0.9rem;">2012 – 2015</span></li>
+            <li>Senior Technical PM — Pennymac <span class="when">2023 – Present</span></li>
+            <li>Technical PM — Pennymac <span class="when">2023</span></li>
+            <li>Data Product Manager — Pennymac <span class="when">2019 – 2022</span></li>
+            <li>Product Analyst, ML & Data — G2, Chicago <span class="when">2018 – 2019</span></li>
+            <li>Sr. Product Analyst — Cognizant, Pune <span class="when">2012 – 2015</span></li>
           </ul>
         </div>
 
         <div class="section">
           <h2>Education</h2>
           <ul class="list">
-            <li>M.S. Information Technology & Management — UT Dallas <span style="color: var(--ink-faint); font-size: 0.9rem;">GPA 3.9</span></li>
+            <li>M.S. Information Technology & Management — UT Dallas <span class="when">GPA 3.9</span></li>
             <li>B.Tech Electrical Engineering — COEP, Pune</li>
           </ul>
         </div>
@@ -102,7 +102,7 @@ import Footer from '../components/Footer.astro';
   .lead {
     font-family: var(--font-display);
     font-weight: 300;
-    font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+    font-size: var(--text-lg);
     line-height: 1.25;
     letter-spacing: -0.02em;
     margin-bottom: var(--space-5);
@@ -122,9 +122,9 @@ import Footer from '../components/Footer.astro';
 
   .section h2 {
     font-family: var(--font-mono);
-    font-size: 0.75rem;
+    font-size: var(--text-sm);
     text-transform: uppercase;
-    letter-spacing: 0.15em;
+    letter-spacing: 0.1em;
     color: var(--ink-faint);
     font-weight: 500;
     margin-bottom: var(--space-2);
@@ -133,12 +133,21 @@ import Footer from '../components/Footer.astro';
   .list {
     list-style: none;
     font-family: var(--font-display);
-    font-size: 1.25rem;
+    font-size: var(--text-base);
   }
 
   .list li {
     padding: 0.5rem 0;
     border-bottom: 1px solid var(--rule);
+  }
+
+  .when {
+    font-size: var(--text-sm);
+    color: var(--ink-faint);
+  }
+
+  @media (min-width: 900px) {
+    .lead { font-size: var(--text-xl); }
   }
 
   .list.two-col {

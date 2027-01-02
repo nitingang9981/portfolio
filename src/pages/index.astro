@@ -18,28 +18,11 @@ const featured = allProjects
 
   <!-- HERO -->
   <section class="hero">
-    <div class="container hero-grid">
-      <div class="hero-main">
-        <p class="eyebrow reveal" style="animation-delay: 0.1s">
-          ◐ Senior Technical PM · Data Platforms · AI
-        </p>
-
-        <h1 class="display reveal" style="animation-delay: 0.25s">
-          Ask my agent about <em>my&nbsp;work.</em>
-        </h1>
-
-        <p class="intro reveal" style="animation-delay: 0.4s">
-          Grounded in my real projects. Every answer shows its source.
-        </p>
-
-        <div class="reveal" style="animation-delay: 0.5s">
-          <AskNitin />
-        </div>
-      </div>
-
-      <div class="hero-side reveal" style="animation-delay: 0.65s">
-        <HowItWorks />
-      </div>
+    <div class="container hero-main">
+      <p class="who"><strong>Nitin Gangasagar</strong>, Senior Technical PM, data platforms and AI</p>
+      <h1 class="display">Ask my agent about <em>my&nbsp;work.</em></h1>
+      <p class="intro">Grounded in my real projects. Every answer shows its source.</p>
+      <AskNitin />
     </div>
   </section>
 
@@ -49,6 +32,13 @@ const featured = allProjects
       <p><strong>Top 5</strong> AI Adopter at Pennymac, recognized by the CIO</p>
       <p><strong>$2M+</strong> incremental revenue from lead generation data products</p>
       <p><strong>40+ hours</strong> a week freed by the Product Assistant prototype</p>
+    </div>
+  </section>
+
+  <!-- HOW THE AGENT WORKS -->
+  <section class="how-section">
+    <div class="container">
+      <HowItWorks />
     </div>
   </section>
 
@@ -113,57 +103,52 @@ const featured = allProjects
 <style>
   /* HERO */
   .hero {
-    position: relative;
-    padding: clamp(2.5rem, 6vw, 5rem) 0 clamp(3rem, 6vw, 5rem);
+    padding: var(--space-4) 0 var(--space-5);
   }
 
-  .hero-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 27rem);
-    gap: clamp(2rem, 4vw, 4rem);
-    align-items: start;
+  .who {
+    line-height: 1.5;
+    margin-bottom: var(--space-2);
   }
 
-  .hero-side {
-    position: sticky;
-    top: 5.5rem;
-  }
-
-  .hero .eyebrow {
-    margin-bottom: var(--space-3);
+  .who strong {
+    font-weight: 600;
   }
 
   .hero h1 {
-    max-width: 12ch;
-    font-size: clamp(2.9rem, 6vw, 5.75rem);
-    line-height: 1;
-    margin-bottom: var(--space-3);
+    margin-bottom: var(--space-2);
   }
 
   .intro {
-    font-size: 1.25rem;
-    line-height: 1.5;
     color: var(--ink-soft);
-    margin-bottom: 1.75rem;
+    margin-bottom: var(--space-3);
+  }
+
+  .hero :global(.ask) {
+    max-width: 56rem;
+  }
+
+  .how-section {
+    padding-top: var(--space-5);
   }
 
   /* RESULTS */
   .results {
     background: var(--ink);
     color: #d9d3c5;
-    padding: 2.25rem 0;
+    padding: var(--space-4) 0;
   }
 
   .results-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 1.75rem var(--space-4);
+    gap: var(--space-3) var(--space-4);
   }
 
   .results strong {
     display: block;
     font-weight: 400;
-    font-size: 2.375rem;
+    font-size: var(--text-xl);
     line-height: 1.2;
     color: var(--paper);
   }
@@ -181,7 +166,7 @@ const featured = allProjects
   .section-title {
     font-family: var(--font-display);
     font-weight: 400;
-    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-size: var(--text-xl);
     line-height: 1;
     letter-spacing: -0.03em;
     margin-top: var(--space-2);
@@ -212,12 +197,12 @@ const featured = allProjects
   .link-arrow {
     display: inline-flex;
     align-items: center;
-    gap: 0.6rem;
+    gap: 0.5rem;
     font-family: var(--font-mono);
-    font-size: 0.8rem;
+    font-size: var(--text-sm);
     text-transform: uppercase;
     letter-spacing: 0.12em;
-    padding-bottom: 0.3rem;
+    padding-bottom: 0.25rem;
     border-bottom: 1px solid var(--ink);
   }
 
@@ -245,8 +230,8 @@ const featured = allProjects
   .big-text {
     font-family: var(--font-display);
     font-weight: 300;
-    font-size: clamp(1.5rem, 3vw, 2.25rem);
-    line-height: 1.3;
+    font-size: var(--text-lg);
+    line-height: 1.5;
     letter-spacing: -0.015em;
     color: var(--ink);
     margin-bottom: var(--space-3);
@@ -254,18 +239,7 @@ const featured = allProjects
   }
 
   /* RESPONSIVE */
-  @media (max-width: 1080px) {
-    .hero-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .hero-side {
-      position: static;
-      max-width: 34rem;
-    }
-  }
-
-  @media (max-width: 900px) {
+  @media (max-width: 899px) {
     .results-grid {
       grid-template-columns: 1fr;
     }
