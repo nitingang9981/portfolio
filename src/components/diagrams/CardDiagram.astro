@@ -1,0 +1,61 @@
+---
+// Small versions of the case study diagrams, with fewer and larger labels so they read at card size.
+// The card's title and tags carry the meaning, so these are hidden from screen readers.
+interface Props {
+  project: string;
+}
+const { project } = Astro.props;
+const stages = ['Fintech data', 'Real-time pipeline', 'Lead targeting', 'Conversion ↑'];
+const bars = [95, 100, 92, 202, 208, 206]; // same proportions as the full velocity chart
+---
+
+{project === 'pipeline-commissioning-platform' && (
+  <svg viewBox="0 0 400 240" aria-hidden="true">
+    {[0, 1, 2, 3, 4].map((i) => <path class="wire" d={`M80 ${56 + i * 28}H104V112H132`} />)}
+    {[0, 1, 2, 3].map((i) => <path class="wire" d={`M268 112H296V${70 + i * 28}H320`} />)}
+    {[0, 1, 2, 3, 4].map((i) => <rect class="box" x="24" y={46 + i * 28} width="56" height="20" />)}
+    {[0, 1, 2, 3].map((i) => <rect class="box" x="320" y={60 + i * 28} width="56" height="20" />)}
+    <rect class="main" x="132" y="76" width="136" height="72" />
+    <text class="light" x="200" y="107" text-anchor="middle">Self-serve</text>
+    <text class="light" x="200" y="129" text-anchor="middle">platform</text>
+    <text x="24" y="32">5 sources</text>
+    <text x="376" y="32" text-anchor="end">4 sinks</text>
+    <text x="200" y="216" text-anchor="middle">2+ sprints → near real time</text>
+  </svg>
+)}
+
+{project === 'lead-gen-data-platform' && (
+  <svg viewBox="0 0 400 240" aria-hidden="true">
+    {stages.map((stage, i) => (
+      <>
+        {i > 0 && <path class="wire" d={`M200 ${i * 56}V${16 + i * 56}`} />}
+        <rect class={i === 1 ? 'main' : 'box'} x="88" y={16 + i * 56} width="224" height="40" />
+        <text class={i === 1 ? 'light' : ''} x="200" y={42 + i * 56} text-anchor="middle">{stage}</text>
+      </>
+    ))}
+  </svg>
+)}
+
+{project === 'ai-sdlc-transformation' && (
+  <svg viewBox="0 0 400 240" aria-hidden="true">
+    {bars.map((h, i) => (
+      <rect class={i < 3 ? 'before' : 'main'} x={24 + i * 44 + (i > 2 ? 16 : 0)} y={200 - h * 0.75} width="36" height={h * 0.75} />
+    ))}
+    <path class="wire" d="M24 200H376" />
+    <text x="86" y="224" text-anchor="middle">Before AI</text>
+    <text x="234" y="224" text-anchor="middle">With AI</text>
+    <text class="big" x="346" y="112" text-anchor="middle">2×</text>
+    <text x="346" y="140" text-anchor="middle">velocity</text>
+  </svg>
+)}
+
+<style>
+  svg { display: block; width: 100%; height: auto; }
+  text { font-family: var(--font-display); font-size: 18px; fill: var(--ink); }
+  .light { fill: #fff; }
+  .big { font-size: 48px; fill: var(--accent); }
+  .box { fill: var(--paper); stroke: var(--ink-soft); }
+  .main { fill: var(--accent); }
+  .before { fill: #c4bba8; }
+  .wire { fill: none; stroke: var(--ink-soft); }
+</style>

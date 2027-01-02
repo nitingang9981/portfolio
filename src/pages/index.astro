@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import CardDiagram from '../components/diagrams/CardDiagram.astro';
 import AskNitin from '../components/AskNitin.astro';
 import HowItWorks from '../components/HowItWorks.astro';
 import { getCollection } from 'astro:content';
@@ -62,8 +63,9 @@ const featured = allProjects
               year={project.data.year}
               tags={project.data.tags}
               href={`/work/${project.id}`}
-              size={i === 0 ? 'lg' : 'md'}
-            />
+            >
+              <CardDiagram project={project.id} />
+            </ProjectCard>
           ))
         }
       </div>
@@ -180,13 +182,9 @@ const featured = allProjects
 
   .work-grid {
     display: grid;
-    grid-template-columns: 1.4fr 1fr;
+    grid-template-columns: repeat(3, 1fr);
     gap: var(--space-4) var(--space-3);
     margin-bottom: var(--space-5);
-  }
-
-  .work-grid > :first-child {
-    grid-row: span 2;
   }
 
   .see-all {
@@ -239,17 +237,15 @@ const featured = allProjects
   }
 
   /* RESPONSIVE */
+  @media (max-width: 1079px) {
+    .work-grid {
+      grid-template-columns: minmax(0, 34rem);
+    }
+  }
+
   @media (max-width: 899px) {
     .results-grid {
       grid-template-columns: 1fr;
-    }
-
-    .work-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .work-grid > :first-child {
-      grid-row: auto;
     }
 
     .intro-grid {

@@ -6,22 +6,19 @@ interface Props {
   year: string;
   tags: string[];
   href: string;
-  size?: 'sm' | 'md' | 'lg';
 }
 
-const { index, title, client, year, tags, href, size = 'md' } = Astro.props;
+const { index, title, client, year, tags, href } = Astro.props;
 ---
 
-<a href={href} class:list={['project-card', `size-${size}`]}>
+<a href={href} class="project-card">
   <div class="card-meta">
     <span class="index">{index}</span>
     <span class="year">{year}</span>
   </div>
 
   <div class="card-image">
-    <div class="placeholder">
-      <span>{title}</span>
-    </div>
+    <slot />
   </div>
 
   <div class="card-body">
@@ -59,37 +56,8 @@ const { index, title, client, year, tags, href, size = 'md' } = Astro.props;
   }
 
   .card-image {
-    aspect-ratio: 4 / 5;
     background: var(--paper-warm);
     margin-bottom: var(--space-2);
-    overflow: hidden;
-    position: relative;
-  }
-
-  .size-lg .card-image {
-    aspect-ratio: 4 / 3;
-  }
-
-  .size-sm .card-image {
-    aspect-ratio: 1 / 1;
-  }
-
-  .placeholder {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--paper-warm);
-    color: var(--ink-soft);
-    font-family: var(--font-display);
-    font-style: italic;
-    font-size: var(--text-base);
-    transition: transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
-
-  .project-card:hover .placeholder {
-    transform: scale(1.04);
   }
 
   .card-body {
